@@ -17,7 +17,7 @@ section{padding:66px 0}.section-kicker{text-align:center;color:var(--pink);font:
 </head>
 <body>
 <canvas id="fx"></canvas>
-<div class="gate" id="gate"><div class="gate-card"><div class="moon">☾</div><div class="eyebrow">a little world made just for you</div><h1>For my favourite person</h1><p>Some surprises are meant to be opened slowly.<br>Whenever you're ready, come on in.</p><input id="pass" type="password" placeholder="Enter your secret passphrase" autocomplete="off"><button class="btn" id="enter">Open your surprise ♡</button><p class="hint">PRIVATE GIFT PREVIEW · PASSCODE PROTECTION WILL BE CONNECTED BEFORE PUBLISHING</p></div></div>
+<div class="gate" id="gate"><div class="gate-card"><div class="moon">☾</div><div class="eyebrow">a little world made just for you</div><h1>For my favourite person</h1><p>Some surprises are meant to be opened slowly.<br>Whenever you're ready, come on in.</p><input id="pass" type="password" placeholder="the nickname you gave me" autocomplete="off"><button class="btn" id="enter">Open your surprise ♡</button><p class="hint">PRIVATE GIFT PREVIEW · PASSCODE PROTECTION WILL BE CONNECTED BEFORE PUBLISHING</p></div></div>
 <main id="site">
 <header class="hero wrap"><div><div class="moon">☾ ✧</div><div class="eyebrow">a new year · a thousand reasons</div><h1>For <em>Keeno</em>,<br>with all my heart.</h1><p>One more year, and still my favourite chapter.<br>A little universe made just for you.</p><div class="scroll">↓ take your time ↓</div></div></header>
 <section class="wrap" id="countdown"><div class="section-kicker">a new beginning</div><h2 class="section-title">Until the next chapter</h2><p class="sub">Counting down to a fresh year, and all the little moments waiting for us.</p><div class="count-grid"><div class="time"><strong id="days">00</strong><span>Days</span></div><div class="time"><strong id="hours">00</strong><span>Hours</span></div><div class="time"><strong id="mins">00</strong><span>Minutes</span></div><div class="time"><strong id="secs">00</strong><span>Seconds</span></div></div><p class="sub" id="count-note">The next chapter is almost here ✧</p></section>
@@ -36,8 +36,8 @@ Here's to new memories, new chapters, and all the good things still waiting ahea
 </main>
 <script>
 const gate=document.getElementById('gate'),site=document.getElementById('site');
-document.getElementById('enter').addEventListener('click',()=>{if(!document.getElementById('pass').value.trim()){document.getElementById('pass').focus();return}gate.style.display='none';site.style.display='block';window.scrollTo(0,0);burst()});
-document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('enter').click()});
+const SECRET_PASS='suar';function tryEnter(){const entered=document.getElementById('pass').value.trim().toLowerCase();if(entered!==SECRET_PASS){document.getElementById('pass').setCustomValidity('That passphrase is not correct. Try again.');document.getElementById('pass').reportValidity();document.getElementById('pass').setCustomValidity('');return}gate.style.display='none';site.style.display='block';window.scrollTo(0,0);burst()}document.getElementById('enter').addEventListener('click',tryEnter);
+document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')tryEnter()});
 const target=Date.parse('2027-01-01T00:00:00+05:00');
 function tick(){let d=Math.max(0,target-Date.now());let vals=[Math.floor(d/86400000),Math.floor(d/3600000)%24,Math.floor(d/60000)%60,Math.floor(d/1000)%60];['days','hours','mins','secs'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'));if(d===0)document.getElementById('count-note').textContent='Happy New Year! The next chapter starts now ✨'}
 tick();setInterval(tick,1000);

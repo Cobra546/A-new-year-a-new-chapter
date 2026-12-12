@@ -13,7 +13,7 @@ button,input{font:inherit}.gate{min-height:100svh;display:grid;place-items:cente
 #site{display:none}.wrap{width:min(100% - 34px,940px);margin:auto}.hero{min-height:92svh;display:grid;place-items:center;text-align:center;padding:70px 0 45px;position:relative}.hero .moon{font-size:50px}.hero h1{font-size:clamp(48px,10vw,90px);margin:18px auto 12px;max-width:850px}.hero h1 em{color:var(--pink);font-weight:400}.hero p{color:var(--muted);font-size:17px;line-height:1.8}.scroll{margin-top:36px;color:#e9d4ef;font:11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
 section{padding:66px 0}.section-kicker{text-align:center;color:var(--pink);font:11px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase}.section-title{text-align:center;font-size:clamp(34px,7vw,53px);font-weight:400;margin:12px 0 30px}.sub{text-align:center;color:var(--muted);line-height:1.7;max-width:620px;margin:0 auto 28px}
 
-.panel{padding:28px;border:1px solid #fff2;border-radius:24px;background:var(--panel);backdrop-filter:blur(10px)}.letter{max-width:720px;margin:auto;font-size:19px;line-height:1.95;color:#f6e7f2;white-space:pre-line}.letter .sign{color:var(--pink);font-style:italic}.memory-tools{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px 0}.file-btn{display:inline-block;padding:11px 17px;border:1px solid #fff5;border-radius:999px;color:#f8eaf7;font:13px Arial,sans-serif;cursor:pointer}.file-btn input{display:none}.surprises{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.surprise{min-height:190px;position:relative;border:0;background:transparent;padding:0;perspective:1000px;color:#fff0fa;cursor:pointer;text-align:left}
+.panel{padding:28px;border:1px solid #fff2;border-radius:24px;background:var(--panel);backdrop-filter:blur(10px)}.letter{max-width:720px;margin:auto;font-size:19px;line-height:1.95;color:#f6e7f2}.letter p{margin:0 0 17px}.letter p:last-child{margin-bottom:0}.letter .sign{color:var(--pink);font-style:italic}.memory-tools{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px 0}.file-btn{display:inline-block;padding:11px 17px;border:1px solid #fff5;border-radius:999px;color:#f8eaf7;font:13px Arial,sans-serif;cursor:pointer}.file-btn input{display:none}.surprises{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.surprise{min-height:190px;position:relative;border:0;background:transparent;padding:0;perspective:1000px;color:#fff0fa;cursor:pointer;text-align:left}
 .surprise-inner{position:relative;display:block;width:100%;height:190px;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.2,.75,.25,1)}
 .surprise.flipped .surprise-inner{transform:rotateY(180deg)}
 .surprise-face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:22px;border:1px solid #fff3;border-radius:18px;background:linear-gradient(145deg,#ffffff18,#ffffff08);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 12px 35px #08041122}
@@ -31,21 +31,14 @@ section{padding:66px 0}.section-kicker{text-align:center;color:var(--pink);font:
 <div class="gate" id="gate"><div class="gate-card"><div class="moon">☾</div><div class="eyebrow">a little world made just for you</div><h1>For my favourite person</h1><p>Some surprises are meant to be opened slowly.<br>Whenever you're ready, come on in.</p><input id="pass" type="password" placeholder="the nickname you gave me" autocomplete="off"><button class="btn" id="enter" type="button">Open your surprise ♡</button><p id="gateStatus" class="hint" role="status" aria-live="polite">PRIVATE GIFT · SECURE PASSCODE CHECK</p></div></div>
 <main id="site">
 <header class="hero wrap"><div><div class="moon">☾ ✧</div><div class="eyebrow">a new year · a thousand reasons</div><h1>For <em>Keeno</em>,<br>with all my heart.</h1><p>One more year, and still my favourite chapter.<br>A little universe made just for you.</p><div class="scroll">↓ take your time ↓</div></div></header>
-<section class="wrap" id="letter"><div class="section-kicker">words from the heart</div><h2 class="section-title">A little letter for you</h2><div class="panel letter">💌✨ HAPPY NEW YEAR, MY KEENO! 🎀❤️
-
-A new year, a new chapter, and another year of beautiful memories! 🥹💗
-
-Keeno, I hope 2027 brings you endless happiness, countless reasons to smile, success in everything you do, and all the love your heart deserves. 🫶🏻
-
-Thank you for being such a special part of my life. I hope we make even more unforgettable memories, share endless laughs, and create moments we'll cherish forever. 🌷
-
-If I could make one wish for this year, it would be to see you happy every single day. ❤️
-
-Cheers to 2027, my favourite human! 🥂✨
-
-New year, same special person, and a million new memories to make. ♡
-
-<span class="sign">LOVE YOU, KEENO! 🧿💋</span></div></section>
+<section class="wrap" id="letter"><div class="section-kicker">words from the heart</div><h2 class="section-title">A little letter for you</h2><div class="panel letter" id="mainLetter"><p>💌✨ HAPPY NEW YEAR, MY KEENO! 🎀❤️</p>
+<p>A new year, a new chapter, and another year of beautiful memories! 🥹💗</p>
+<p>Keeno, I hope 2027 brings you endless happiness, countless reasons to smile, success in everything you do, and all the love your heart deserves. 🫶🏻</p>
+<p>Thank you for being such a special part of my life. I hope we make even more unforgettable memories, share endless laughs, and create moments we'll cherish forever. 🌷</p>
+<p>If I could make one wish for this year, it would be to see you happy every single day. ❤️</p>
+<p>Cheers to 2027, my favourite human! 🥂✨</p>
+<p>New year, same special person, and a million new memories to make. ♡</p>
+<p class="sign">LOVE YOU, KEENO! 🧿💋</p></div></section>
 <section class="wrap" id="surprises"><div class="section-kicker">open when you like</div><h2 class="section-title">Tiny surprises</h2><p class="sub">Tap a card. Each one has a small reminder waiting inside.</p><div class="surprises">
 <button class="surprise" type="button" aria-label="Flip to reveal a little reminder"><span class="surprise-inner"><span class="surprise-face"><span class="symbol">✧ 01</span>A little reminder<small>tap to flip</small></span><span class="surprise-face surprise-back">You make ordinary days feel a little more special. ♡</span></span></button>
 <button class="surprise" type="button" aria-label="Flip to reveal a wish"><span class="surprise-inner"><span class="surprise-face"><span class="symbol">♡ 02</span>A wish for you<small>tap to flip</small></span><span class="surprise-face surprise-back">I hope you always make room for the things that make you happy. ✨</span></span></button>

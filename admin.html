@@ -66,9 +66,9 @@ document.getElementById('loginForm').addEventListener('submit',async e=>{
 async function loadRecordings(){
  const status=document.getElementById('listStatus'),list=document.getElementById('recordingList');status.textContent='Loading…';list.replaceChildren();
  try{
-  const result=await callApi('list');const rows=Array.isArray(result.recordings)?result.recordings:[];
-  status.textContent=rows.length?rows.length+' recording(s)':'';
-  if(!rows.length){list.innerHTML='<div class="empty">No voice messages have been sent yet.</div>';return}
+  const result=await callApi('list');const allRows=Array.isArray(result.recordings)?result.recordings:[];const rows=allRows.filter(item=>!item.submission_group_id);
+  status.textContent=rows.length?rows.length+' unlinked recording(s)':'';
+  if(!rows.length){list.innerHTML='<div class="empty">New voice messages will appear beside their matching answers below.</div>';return}
   rows.forEach(item=>{
    const card=document.createElement('article');card.className='item';
    const date=new Date(item.created_at).toLocaleString();
@@ -105,6 +105,16 @@ async function loadReflections(){
    const date=document.createElement('div');date.className='answer-date';date.textContent=new Date(item.created_at).toLocaleString();card.append(date);
    if(item.keep_answer){const label=document.createElement('div');label.className='answer-label';label.textContent='What she wants to keep';const answer=document.createElement('div');answer.className='answer-text';answer.textContent=item.keep_answer;card.append(label,answer)}
    if(item.leave_answer){const label=document.createElement('div');label.className='answer-label';label.textContent='What she wants to leave behind';const answer=document.createElement('div');answer.className='answer-text';answer.textContent=item.leave_answer;card.append(label,answer)}
+   const voiceLabel=document.createElement('div');voiceLabel.className='answer-label';voiceLabel.textContent='Voice message for this submission';card.append(voiceLabel);
+   if(item.voice_recording_id){
+    const voiceActions=document.createElement('div');voiceActions.className='actions';
+    const listenVoice=document.createElement('button');listenVoice.type='button';listenVoice.textContent='Listen to attached voice message'+(item.voice_duration_seconds?' · '+item.voice_duration_seconds+' sec':'');
+    const attachedAudio=document.createElement('audio');attachedAudio.className='playback';attachedAudio.controls=true;attachedAudio.hidden=true;
+    listenVoice.addEventListener('click',async()=>{listenVoice.disabled=true;try{const data=await callApi('play',{id:item.voice_recording_id});attachedAudio.src=data.signedUrl;attachedAudio.hidden=false;attachedAudio.load();listenVoice.textContent='Refresh attached audio link'}catch(err){status.textContent='Could not open the attached voice message.'}finally{listenVoice.disabled=false}});
+    voiceActions.append(listenVoice);card.append(voiceActions,attachedAudio);
+   }else{
+    const noVoice=document.createElement('div');noVoice.className='answer-text';noVoice.textContent='No voice message attached to this submission.';card.append(noVoice);
+   }
    list.append(card);
   });
  }catch(err){if(err.message.includes('expired')||err.message.includes('Unauthorized')){showLogin();document.getElementById('loginStatus').textContent='Session expired. Please log in again.';return}status.textContent='Could not load answers.'}

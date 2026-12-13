@@ -9,7 +9,17 @@
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(1px 1px at 12% 22%,white 99%,transparent),radial-gradient(1px 1px at 78% 14%,white 99%,transparent),radial-gradient(2px 2px at 44% 68%,#f8d8ff 99%,transparent),radial-gradient(1px 1px at 91% 81%,white 99%,transparent),radial-gradient(1px 1px at 28% 90%,white 99%,transparent);background-size:230px 210px}
 #starfield{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff4ff;box-shadow:0 0 8px 2px #e9c8ff88;animation:twinkle var(--dur) ease-in-out infinite alternate;opacity:.25}@keyframes twinkle{from{opacity:.12;transform:scale(.65)}to{opacity:.95;transform:scale(1.5)}}
 #site,.gate{position:relative;z-index:1}.panel,.surprise-face{background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.045));border:1px solid rgba(255,255,255,.23);box-shadow:inset 0 1px 0 #ffffff20,0 18px 50px #08041135;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.btn,.file-btn{transition:transform .25s,box-shadow .25s,filter .25s}.btn:hover,.file-btn:hover{transform:translateY(-3px);box-shadow:0 12px 35px #dba9ec66;filter:brightness(1.08)}
-button,input{font:inherit}.gate{min-height:100svh;display:grid;place-items:center;padding:24px}.gate-card{width:min(100%,440px);text-align:center;padding:42px 28px;border:1px solid #f6d8ef55;border-radius:28px;background:linear-gradient(145deg,#ffffff16,#ffffff08);box-shadow:0 24px 90px #08041177;backdrop-filter:blur(14px)}.moon{font-size:44px;color:#f7d9ff}.eyebrow{letter-spacing:.22em;text-transform:uppercase;font:11px Arial,sans-serif;color:#e6cde8}.gate h1,.hero h1{font-weight:400;line-height:1.1}.gate h1{font-size:clamp(36px,9vw,54px);margin:16px 0}.gate p{color:var(--muted);line-height:1.7}.gate input{width:100%;padding:15px 17px;border-radius:999px;border:1px solid #f6d8ef66;background:#21172d99;color:white;text-align:center;outline:none;margin:15px 0}.btn{border:0;border-radius:999px;padding:13px 23px;background:linear-gradient(100deg,#f4b9d9,#cbbaff);color:#33223b;cursor:pointer;box-shadow:0 8px 28px #c9a4db33}.hint{font:11px Arial,sans-serif!important;color:#bda9c8!important;margin-top:18px}
+button,input{font:inherit}.gate{min-height:100svh;display:grid;place-items:center;padding:24px}
+.new-year-lock{position:fixed;inset:0;z-index:30;display:grid;place-items:center;min-height:100svh;padding:24px;background:radial-gradient(ellipse at 50% 25%,#68466e 0%,#30213d 48%,#171323 100%);text-align:center}
+.new-year-lock-card{width:min(100%,500px);padding:42px 26px;border:1px solid #f8d7f077;border-radius:30px;background:linear-gradient(145deg,#ffffff19,#ffffff08);box-shadow:0 24px 90px #08041188,0 0 45px #f2bde733;backdrop-filter:blur(16px)}
+.new-year-lock h1{margin:17px 0 12px;font-size:clamp(42px,10vw,62px);font-weight:400;color:#ffe2f2}
+.new-year-lock p{color:#f0dfee;line-height:1.8}
+.new-year-timer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:28px 0 20px}
+.new-year-timer .time-unit{padding:14px 5px;border:1px solid #f8d7f055;border-radius:17px;background:#ffffff0d}
+.new-year-timer strong{display:block;font-size:clamp(25px,6vw,38px);font-weight:500;color:#fff0fa;font-variant-numeric:tabular-nums}
+.new-year-timer span{display:block;margin-top:5px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#d9c3dc}
+.new-year-lock-note{color:#f4cbe6;font-size:12px;letter-spacing:.2em}
+.gate-card{width:min(100%,440px);text-align:center;padding:42px 28px;border:1px solid #f6d8ef55;border-radius:28px;background:linear-gradient(145deg,#ffffff16,#ffffff08);box-shadow:0 24px 90px #08041177;backdrop-filter:blur(14px)}.moon{font-size:44px;color:#f7d9ff}.eyebrow{letter-spacing:.22em;text-transform:uppercase;font:11px Arial,sans-serif;color:#e6cde8}.gate h1,.hero h1{font-weight:400;line-height:1.1}.gate h1{font-size:clamp(36px,9vw,54px);margin:16px 0}.gate p{color:var(--muted);line-height:1.7}.gate input{width:100%;padding:15px 17px;border-radius:999px;border:1px solid #f6d8ef66;background:#21172d99;color:white;text-align:center;outline:none;margin:15px 0}.btn{border:0;border-radius:999px;padding:13px 23px;background:linear-gradient(100deg,#f4b9d9,#cbbaff);color:#33223b;cursor:pointer;box-shadow:0 8px 28px #c9a4db33}.hint{font:11px Arial,sans-serif!important;color:#bda9c8!important;margin-top:18px}
 #site{display:none}.wrap{width:min(100% - 34px,940px);margin:auto}
 .greeting-card-frame{width:min(100%,700px);margin:22px auto 0;padding:12px;border:1px solid #f8d7f077;border-radius:28px;background:linear-gradient(135deg,rgba(255,220,241,.13),rgba(210,190,255,.13));box-shadow:0 18px 55px #08041155,0 0 32px #f4bce733;backdrop-filter:blur(12px)}
 .greeting-card-frame img{display:block;width:100%;height:auto;border-radius:19px;box-shadow:0 8px 28px #08041155}
@@ -84,6 +94,16 @@ section{padding:66px 0}.section-kicker{text-align:center;color:var(--pink);font:
 <button class="finale-close" id="finaleClose" type="button">Back to our little universe</button>
 </div>
 </div>
+<div id="newYearLock" class="new-year-lock">
+  <div class="new-year-lock-card">
+    <div class="moon">☾ ✧</div>
+    <div class="eyebrow">a little patience, a little magic</div>
+    <h1>Until 2027…</h1>
+    <p>Our little universe opens when the New Year begins. ♡</p>
+    <div id="newYearTimer" class="new-year-timer" aria-live="off">Loading countdown…</div>
+    <div class="new-year-lock-note">HAPPY NEW YEAR, KEENO 🎀</div>
+  </div>
+</div>
 <div class="gate" id="gate"><div class="gate-card"><div class="moon">☾</div><div class="eyebrow">a little words for my januuu💓</div><h1>For my favourite person</h1><p>Some surprises are meant to be opened slowly.<br>Whenever you're ready, come on in.</p><input id="pass" type="password" placeholder="the nickname you gave me" autocomplete="off"><button class="btn" id="enter" type="button">Open your surprise ♡</button><p id="gateStatus" class="hint" role="status" aria-live="polite">PRIVATE GIFT · SECURE PASSCODE CHECK</p></div></div>
 <main id="site">
 <header class="hero wrap"><div><div class="moon">☾ ✧</div><div class="eyebrow">a new year · a thousand reasons</div><h1>For <em>Keeno</em>,<br>with all my heart.</h1><p>One more year, and still my favourite chapter.<br>A little universe made just for you.</p><div class="scroll">↓ take your time ↓</div></div></header>
@@ -142,10 +162,35 @@ section{padding:66px 0}.section-kicker{text-align:center;color:var(--pink);font:
 </main>
 <script>
 const gate=document.getElementById('gate'),site=document.getElementById('site');
-if(sessionStorage.getItem('keenoGiftUnlocked')==='yes'){gate.style.display='none';site.style.display='block';}
+const newYearLock=document.getElementById('newYearLock');
+const newYearTimer=document.getElementById('newYearTimer');
+const NEW_YEAR_UNLOCK_AT=new Date('2027-01-01T00:00:00+05:00').getTime();
+gate.style.display='none';site.style.display='none';
+function updateNewYearGate(){
+  const remaining=NEW_YEAR_UNLOCK_AT-Date.now();
+  if(remaining>0){
+    newYearLock.style.display='grid';gate.style.display='none';site.style.display='none';
+    const days=Math.floor(remaining/86400000);
+    const hours=Math.floor((remaining%86400000)/3600000);
+    const minutes=Math.floor((remaining%3600000)/60000);
+    const seconds=Math.floor((remaining%60000)/1000);
+    newYearTimer.innerHTML=
+      '<div class="time-unit"><strong>'+String(days).padStart(2,'0')+'</strong><span>Days</span></div>'+
+      '<div class="time-unit"><strong>'+String(hours).padStart(2,'0')+'</strong><span>Hours</span></div>'+
+      '<div class="time-unit"><strong>'+String(minutes).padStart(2,'0')+'</strong><span>Minutes</span></div>'+
+      '<div class="time-unit"><strong>'+String(seconds).padStart(2,'0')+'</strong><span>Seconds</span></div>';
+    return;
+  }
+  newYearLock.style.display='none';
+  if(sessionStorage.getItem('keenoGiftUnlocked')==='yes'){gate.style.display='none';site.style.display='block';}
+  else{gate.style.display='grid';site.style.display='none';}
+}
+updateNewYearGate();
+setInterval(updateNewYearGate,1000);
 const GATE_URL='https://bhtyestavehwaymfozxw.supabase.co/functions/v1/keeno-site-gate';
 const GATE_PUBLIC_KEY='sb_publishable_VpUhQZY8bczeIYv-oo8mLQ_YHPTjm7r';
 async function tryEnter(){
+  if(Date.now()<NEW_YEAR_UNLOCK_AT){updateNewYearGate();return;}
   const input=document.getElementById('pass'),button=document.getElementById('enter'),status=document.getElementById('gateStatus');
   const entered=input.value.trim();
   if(!entered){status.textContent='Please enter the passphrase first.';input.focus();return}

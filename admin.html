@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#24172f"><title>Keeno Voice Admin</title>
+<style>
+:root{color-scheme:dark;--pink:#f5b8d8;--lilac:#cdb8ff;--muted:#d8c3dc}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px;background:radial-gradient(ellipse at 18% 5%,#69486f 0,transparent 34%),radial-gradient(ellipse at 85% 35%,#493b70 0,transparent 35%),linear-gradient(145deg,#1c172b,#32213d 55%,#201a35);color:#fff4fb;font-family:Georgia,'Times New Roman',serif}
+main{width:min(100%,680px);margin:8vh auto 40px}.card{padding:30px;border:1px solid #f6d8ef55;border-radius:24px;background:linear-gradient(145deg,#ffffff16,#ffffff08);box-shadow:0 24px 90px #08041177;backdrop-filter:blur(14px)}
+.moon{text-align:center;font-size:40px;color:#f7d9ff}.eyebrow{text-align:center;letter-spacing:.22em;text-transform:uppercase;font:11px Arial,sans-serif;color:#e6cde8}
+h1{text-align:center;font-size:clamp(32px,8vw,48px);font-weight:400;margin:14px 0}p{color:var(--muted);line-height:1.7;text-align:center}
+input{width:100%;padding:15px 17px;border-radius:999px;border:1px solid #f6d8ef66;background:#21172d99;color:white;text-align:center;outline:none;margin:12px 0 16px;font-size:20px;letter-spacing:.3em}
+button{border:0;border-radius:999px;padding:12px 20px;background:linear-gradient(100deg,#f4b9d9,#cbbaff);color:#33223b;cursor:pointer;font:14px Arial,sans-serif}
+button:disabled{opacity:.4;cursor:not-allowed}.full{width:100%}.status{min-height:22px;font:12px Arial,sans-serif;text-align:center;color:#e8d7ed;margin-top:14px}
+#dashboard{display:none}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.top h2{font-weight:400;font-size:27px;margin:0}.top button{padding:9px 15px}
+.item{margin-top:14px;padding:18px;border:1px solid #fff3;border-radius:16px;background:#ffffff0b}.meta{font:12px/1.7 Arial,sans-serif;color:#e7d7eb}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.actions button{font-size:12px}.playback{width:100%;margin-top:12px}.empty{text-align:center;padding:25px;color:#d8c3dc}
+.notice{font:11px/1.6 Arial,sans-serif;color:#cbb8d1;text-align:center;margin-top:20px}
+@media(max-width:480px){.card{padding:23px 17px}.top h2{font-size:23px}}
+</style>
+</head>
+<body>
+<main>
+<section class="card" id="loginCard">
+<div class="moon">☾</div><div class="eyebrow">private area</div><h1>Voice Message Admin</h1>
+<p>Enter the admin PIN to view submitted voice messages.</p>
+<form id="loginForm"><input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" autocomplete="off" aria-label="Admin PIN"><button class="full" id="loginBtn" type="submit">Unlock admin page</button></form>
+<div class="status" id="loginStatus" role="status" aria-live="polite"></div>
+<p class="notice">Private recordings are shown only after a successful PIN check. Keep the PIN private.</p>
+</section>
+<section class="card" id="dashboard">
+<div class="top"><h2>Voice messages</h2><button id="logoutBtn" type="button">Log out</button></div>
+<div class="status" id="listStatus" role="status" aria-live="polite"></div>
+<div id="recordingList"></div>
+</section>
+</main>
+<script>
+const API='https://bhtyestavehwaymfozxw.supabase.co/functions/v1/keeno-voice-admin';
+const PUBLIC_KEY='sb_publishable_VpUhQZY8bczeIYv-oo8mLQ_YHPTjm7r';
+const TOKEN_KEY='keeno_voice_admin_session';
+const loginCard=document.getElementById('loginCard'),dashboard=document.getElementById('dashboard');
+let token=sessionStorage.getItem(TOKEN_KEY)||'';
+async function callApi(action,body={},session=true){
+ const headers={'Content-Type':'application/json','apikey':PUBLIC_KEY};
+ if(session&&token)headers.Authorization='Bearer '+token;
+ const response=await fetch(API,{method:'POST',headers,body:JSON.stringify({action,...body})});
+ const result=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(result.error||'Request failed');
+ return result;
+}
+function showDashboard(){loginCard.style.display='none';dashboard.style.display='block';loadRecordings()}
+function showLogin(){token='';sessionStorage.removeItem(TOKEN_KEY);dashboard.style.display='none';loginCard.style.display='block'}
+document.getElementById('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();const pin=document.getElementById('pin'),status=document.getElementById('loginStatus'),btn=document.getElementById('loginBtn');
+ if(!/^[0-9]{4}$/.test(pin.value)){status.textContent='Enter the 4-digit PIN.';return}
+ btn.disabled=true;status.textContent='Checking…';
+ try{const result=await callApi('login',{pin:pin.value},false);if(!result.valid||!result.sessionToken){status.textContent='Incorrect PIN or temporarily locked. Try again later.';return}
+ token=result.sessionToken;sessionStorage.setItem(TOKEN_KEY,token);pin.value='';status.textContent='';showDashboard()
+ }catch(err){status.textContent='Could not connect. Please try again.'}
+ finally{btn.disabled=false}
+});
+async function loadRecordings(){
+ const status=document.getElementById('listStatus'),list=document.getElementById('recordingList');status.textContent='Loading…';list.replaceChildren();
+ try{
+  const result=await callApi('list');const rows=Array.isArray(result.recordings)?result.recordings:[];
+  status.textContent=rows.length?rows.length+' recording(s)':'';
+  if(!rows.length){list.innerHTML='<div class="empty">No voice messages have been sent yet.</div>';return}
+  rows.forEach(item=>{
+   const card=document.createElement('article');card.className='item';
+   const date=new Date(item.created_at).toLocaleString();
+   const meta=document.createElement('div');meta.className='meta';meta.textContent=date+' · '+item.duration_seconds+' sec · '+(Number(item.size_bytes)/1024).toFixed(0)+' KB';
+   const actions=document.createElement('div');actions.className='actions';
+   const listen=document.createElement('button');listen.type='button';listen.textContent='Listen';
+   const remove=document.createElement('button');remove.type='button';remove.textContent='Delete';
+   const audio=document.createElement('audio');audio.className='playback';audio.controls=true;audio.hidden=true;
+   listen.addEventListener('click',async()=>{
+    listen.disabled=true;
+    try{const data=await callApi('play',{id:item.id});audio.src=data.signedUrl;audio.hidden=false;audio.load();listen.textContent='Refresh audio link'}
+    catch(err){status.textContent='Could not open this recording.'}
+    finally{listen.disabled=false}
+   });
+   remove.addEventListener('click',async()=>{
+    if(!confirm('Delete this voice message permanently?'))return;
+    remove.disabled=true;
+    try{await callApi('delete',{id:item.id});card.remove();status.textContent='Recording deleted.'}
+    catch(err){status.textContent='Could not delete this recording.';remove.disabled=false}
+   });
+   actions.append(listen,remove);card.append(meta,actions,audio);list.append(card);
+  });
+ }catch(err){if(err.message.includes('expired')||err.message.includes('Unauthorized')){showLogin();document.getElementById('loginStatus').textContent='Session expired. Please log in again.';return}status.textContent='Could not load recordings.'}
+}
+document.getElementById('logoutBtn').addEventListener('click',async()=>{
+ try{await callApi('logout')}catch(err){}
+ showLogin();document.getElementById('loginStatus').textContent='You have logged out.'
+});
+if(token)showDashboard();
+</script>
+</body>
+</html>

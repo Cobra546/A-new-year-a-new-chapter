@@ -15,6 +15,7 @@ button:disabled{opacity:.4;cursor:not-allowed}.full{width:100%}.status{min-heigh
 #dashboard{display:none}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.top h2{font-weight:400;font-size:27px;margin:0}.top button{padding:9px 15px}
 .item{margin-top:14px;padding:18px;border:1px solid #fff3;border-radius:16px;background:#ffffff0b}.meta{font:12px/1.7 Arial,sans-serif;color:#e7d7eb}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.actions button{font-size:12px}.playback{width:100%;margin-top:12px}.empty{text-align:center;padding:25px;color:#d8c3dc}
 .notice{font:11px/1.6 Arial,sans-serif;color:#cbb8d1;text-align:center;margin-top:20px}
+.admin-divider{height:1px;background:#ffffff22;margin:28px 0}.answer-item{margin-top:14px;padding:18px;border:1px solid #fff3;border-radius:16px;background:#ffffff0b}.answer-label{font:11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#f5b8d8;margin:12px 0 6px}.answer-text{white-space:pre-wrap;overflow-wrap:anywhere;color:#f8eaf7;font:14px/1.7 Arial,sans-serif}.answer-date{font:12px Arial,sans-serif;color:#cdb8d1}
 @media(max-width:480px){.card{padding:23px 17px}.top h2{font-size:23px}}
 </style>
 </head>
@@ -31,6 +32,10 @@ button:disabled{opacity:.4;cursor:not-allowed}.full{width:100%}.status{min-heigh
 <div class="top"><h2>Voice messages</h2><button id="logoutBtn" type="button">Log out</button></div>
 <div class="status" id="listStatus" role="status" aria-live="polite"></div>
 <div id="recordingList"></div>
+<div class="admin-divider"></div>
+<div class="top answers-top"><h2>Keeno’s Answers</h2><button id="refreshAnswersBtn" type="button">Refresh</button></div>
+<div class="status" id="answersStatus" role="status" aria-live="polite"></div>
+<div id="answersList"></div>
 </section>
 </main>
 <script>
@@ -47,7 +52,7 @@ async function callApi(action,body={},session=true){
  if(!response.ok)throw new Error(result.error||'Request failed');
  return result;
 }
-function showDashboard(){loginCard.style.display='none';dashboard.style.display='block';loadRecordings()}
+function showDashboard(){loginCard.style.display='none';dashboard.style.display='block';loadRecordings();loadReflections()}
 function showLogin(){token='';sessionStorage.removeItem(TOKEN_KEY);dashboard.style.display='none';loginCard.style.display='block'}
 document.getElementById('loginForm').addEventListener('submit',async e=>{
  e.preventDefault();const pin=document.getElementById('pin'),status=document.getElementById('loginStatus'),btn=document.getElementById('loginBtn');
@@ -88,6 +93,23 @@ async function loadRecordings(){
   });
  }catch(err){if(err.message.includes('expired')||err.message.includes('Unauthorized')){showLogin();document.getElementById('loginStatus').textContent='Session expired. Please log in again.';return}status.textContent='Could not load recordings.'}
 }
+async function loadReflections(){
+ const status=document.getElementById('answersStatus'),list=document.getElementById('answersList');
+ status.textContent='Loading…';list.replaceChildren();
+ try{
+  const result=await callApi('list_reflections');const rows=Array.isArray(result.reflections)?result.reflections:[];
+  status.textContent=rows.length?rows.length+' response(s)':'';
+  if(!rows.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='No answers have been sent yet.';list.append(empty);return}
+  rows.forEach(item=>{
+   const card=document.createElement('article');card.className='answer-item';
+   const date=document.createElement('div');date.className='answer-date';date.textContent=new Date(item.created_at).toLocaleString();card.append(date);
+   if(item.keep_answer){const label=document.createElement('div');label.className='answer-label';label.textContent='What she wants to keep';const answer=document.createElement('div');answer.className='answer-text';answer.textContent=item.keep_answer;card.append(label,answer)}
+   if(item.leave_answer){const label=document.createElement('div');label.className='answer-label';label.textContent='What she wants to leave behind';const answer=document.createElement('div');answer.className='answer-text';answer.textContent=item.leave_answer;card.append(label,answer)}
+   list.append(card);
+  });
+ }catch(err){if(err.message.includes('expired')||err.message.includes('Unauthorized')){showLogin();document.getElementById('loginStatus').textContent='Session expired. Please log in again.';return}status.textContent='Could not load answers.'}
+}
+document.getElementById('refreshAnswersBtn').addEventListener('click',loadReflections);
 document.getElementById('logoutBtn').addEventListener('click',async()=>{
  try{await callApi('logout')}catch(err){}
  showLogin();document.getElementById('loginStatus').textContent='You have logged out.'

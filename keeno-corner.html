@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#24172f"><title>Keeno's Little Corner ♡</title>
+<style>
+:root{--pink:#f5b8d8;--lilac:#cdb8ff;--ink:#fff4fb;--muted:#d8c3dc}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 15% 10%,#69486f 0,transparent 34%),radial-gradient(ellipse at 85% 40%,#493b70 0,transparent 35%),linear-gradient(145deg,#1c172b,#32213d 55%,#201a35);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(1px 1px at 12% 22%,white 99%,transparent),radial-gradient(1px 1px at 78% 14%,white 99%,transparent),radial-gradient(2px 2px at 44% 68%,#f8d8ff 99%,transparent),radial-gradient(1px 1px at 91% 81%,white 99%,transparent);background-size:230px 210px}
+main{position:relative;width:min(100% - 34px,850px);margin:auto;padding:55px 0 70px}
+header{text-align:center;padding:42px 0 35px}
+.moon{font-size:48px;color:#f7d9ff}
+.kicker{font:11px Arial,sans-serif;letter-spacing:.23em;text-transform:uppercase;color:var(--pink)}
+h1{font-size:clamp(43px,9vw,76px);font-weight:400;line-height:1.05;margin:17px 0}
+header p{color:var(--muted);font-size:17px;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:30px}
+.card{min-height:180px;border:1px solid #ffffff30;border-radius:21px;padding:23px;background:linear-gradient(135deg,#ffffff19,#ffffff08);box-shadow:inset 0 1px 0 #ffffff20,0 18px 50px #08041135;backdrop-filter:blur(14px)}
+.card button{width:100%;height:100%;min-height:130px;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.symbol{font-size:27px;color:var(--pink);display:block;margin-bottom:13px}
+.card h2{font-size:22px;font-weight:400;margin:0 0 9px}
+.card p{color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+.reveal{display:none;margin-top:14px;padding-top:13px;border-top:1px solid #ffffff26;color:#ffe2f1;font-size:16px;line-height:1.7}
+.card.open .reveal{display:block;animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.wish{margin:28px auto 0;padding:25px;text-align:center;border:1px solid #f4c9e866;border-radius:22px;background:linear-gradient(135deg,rgba(245,184,216,.17),rgba(205,184,255,.12));}
+.wish h2{font-weight:400;font-size:27px;color:#f7cce3;margin:0 0 12px}
+.wish p{color:#f0dfef;line-height:1.8;margin:0}
+.back{display:block;width:max-content;margin:32px auto 0;padding:12px 19px;border:1px solid #ffffff55;border-radius:999px;color:#f8eaf7;text-decoration:none;font:13px Arial,sans-serif;transition:.2s}
+.back:hover{background:#ffffff16;transform:translateY(-2px)}
+footer{text-align:center;color:#d9c7e0;font-size:13px;margin-top:40px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.card{min-height:150px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="moon">☾ ✧</div>
+<div class="kicker">a tiny secret place, just for you</div>
+<h1>Keeno's Little Corner</h1>
+<p>You found the little hidden place.<br>Here are a few tiny surprises, made just for you. ♡</p>
+</header>
+<div class="grid">
+<article class="card"><button type="button" aria-expanded="false"><span class="symbol">✧ 01</span><h2>A tiny reminder</h2><p>Tap to open your little note.</p><div class="reveal">Never forget how much light you bring into the ordinary little moments. Keep being wonderfully you. ♡</div></button></article>
+<article class="card"><button type="button" aria-expanded="false"><span class="symbol">♡ 02</span><h2>A pocket-sized wish</h2><p>A small wish for your year ahead.</p><div class="reveal">May your days be softer, your laughs louder, your dreams closer, and your heart always feel at home. 🌷</div></button></article>
+<article class="card"><button type="button" aria-expanded="false"><span class="symbol">☾ 03</span><h2>When you need a smile</h2><p>There's something waiting here.</p><div class="reveal">Here's your reminder to take a breath, be proud of how far you've come, and remember that good things are still finding their way to you. ✨</div></button></article>
+<article class="card"><button type="button" aria-expanded="false"><span class="symbol">💌 04</span><h2>One more little secret</h2><p>Open this whenever you want.</p><div class="reveal">If I could save one feeling from this year, it would be the happiness of having you as part of it. Thank you for all the little moments. ♡</div></button></article>
+</div>
+<section class="wish"><h2>For all your 2027 days</h2><p>I hope this year gives you countless reasons to smile, courage for every new beginning, and beautiful memories you never want to forget. Happy New Year, Keeno. 🎀</p></section>
+<a class="back" href="./">← Back to our little universe</a>
+<footer>✦ a little corner of the universe, made for Keeno ♡</footer>
+</main>
+<script>
+document.querySelectorAll('.card button').forEach(button=>button.addEventListener('click',()=>{
+ const card=button.closest('.card');card.classList.toggle('open');
+ button.setAttribute('aria-expanded',card.classList.contains('open')?'true':'false');
+}));
+</script>
+</body>
+</html>

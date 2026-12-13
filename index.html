@@ -11,10 +11,13 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;bac
 #site,.gate{position:relative;z-index:1}.panel,.surprise-face{background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.045));border:1px solid rgba(255,255,255,.23);box-shadow:inset 0 1px 0 #ffffff20,0 18px 50px #08041135;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.btn,.file-btn{transition:transform .25s,box-shadow .25s,filter .25s}.btn:hover,.file-btn:hover{transform:translateY(-3px);box-shadow:0 12px 35px #dba9ec66;filter:brightness(1.08)}
 button,input{font:inherit}.gate{min-height:100svh;display:grid;place-items:center;padding:24px}.gate-card{width:min(100%,440px);text-align:center;padding:42px 28px;border:1px solid #f6d8ef55;border-radius:28px;background:linear-gradient(145deg,#ffffff16,#ffffff08);box-shadow:0 24px 90px #08041177;backdrop-filter:blur(14px)}.moon{font-size:44px;color:#f7d9ff}.eyebrow{letter-spacing:.22em;text-transform:uppercase;font:11px Arial,sans-serif;color:#e6cde8}.gate h1,.hero h1{font-weight:400;line-height:1.1}.gate h1{font-size:clamp(36px,9vw,54px);margin:16px 0}.gate p{color:var(--muted);line-height:1.7}.gate input{width:100%;padding:15px 17px;border-radius:999px;border:1px solid #f6d8ef66;background:#21172d99;color:white;text-align:center;outline:none;margin:15px 0}.btn{border:0;border-radius:999px;padding:13px 23px;background:linear-gradient(100deg,#f4b9d9,#cbbaff);color:#33223b;cursor:pointer;box-shadow:0 8px 28px #c9a4db33}.hint{font:11px Arial,sans-serif!important;color:#bda9c8!important;margin-top:18px}
 #site{display:none}.wrap{width:min(100% - 34px,940px);margin:auto}
-.greeting-card-section{padding-top:18px;padding-bottom:26px}
-.greeting-card-frame{width:min(100%,700px);margin:0 auto;padding:12px;border:1px solid #f8d7f077;border-radius:28px;background:linear-gradient(135deg,rgba(255,220,241,.13),rgba(210,190,255,.13));box-shadow:0 18px 55px #08041155,0 0 32px #f4bce733;backdrop-filter:blur(12px)}
+.greeting-card-frame{width:min(100%,700px);margin:22px auto 0;padding:12px;border:1px solid #f8d7f077;border-radius:28px;background:linear-gradient(135deg,rgba(255,220,241,.13),rgba(210,190,255,.13));box-shadow:0 18px 55px #08041155,0 0 32px #f4bce733;backdrop-filter:blur(12px)}
 .greeting-card-frame img{display:block;width:100%;height:auto;border-radius:19px;box-shadow:0 8px 28px #08041155}
 .greeting-card-frame figcaption{text-align:center;padding:14px 8px 3px;color:#f6dced;font-size:14px;letter-spacing:.04em}
+.final-countdown{min-height:42px;margin:14px auto 0;text-align:center;color:#ffe0f1;font-size:clamp(28px,7vw,42px);font-weight:600;text-shadow:0 0 22px #f5b8d899}
+.final-greeting-card{display:none;opacity:0;transform:translateY(18px) scale(.98)}
+.final-greeting-card.show{display:block;animation:greetingCardReveal 1.2s ease forwards}
+@keyframes greetingCardReveal{to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:620px){.greeting-card-frame{padding:8px;border-radius:22px}.greeting-card-frame img{border-radius:15px}.greeting-card-frame figcaption{font-size:13px}}
 .hero{min-height:92svh;display:grid;place-items:center;text-align:center;padding:70px 0 45px;position:relative}.hero .moon{font-size:50px}.hero h1{font-size:clamp(48px,10vw,90px);margin:18px auto 12px;max-width:850px}.hero h1 em{color:var(--pink);font-weight:400}.hero p{color:var(--muted);font-size:17px;line-height:1.8}.scroll{margin-top:36px;color:#e9d4ef;font:11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
 section{padding:66px 0}.section-kicker{text-align:center;color:var(--pink);font:11px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase}.section-title{text-align:center;font-size:clamp(34px,7vw,53px);font-weight:400;margin:12px 0 30px}.sub{text-align:center;color:var(--muted);line-height:1.7;max-width:620px;margin:0 auto 28px}
@@ -129,7 +132,12 @@ section{padding:66px 0}.section-kicker{text-align:center;color:var(--pink);font:
 </div>
 </div>
 </section>
-<section class="wrap" id="ending"><div class="section-kicker">before you go</div><h2 class="section-title">One last thing…</h2><p class="sub">There is one more little message waiting for you.</p><div style="text-align:center"><button class="btn" id="lastBtn" type="button">Open the last surprise ♡</button></div><div class="last-message">Thank you for making this year the best. I'm so grateful for you, for every little moment, and for all the memories we've made. ♡</div></section>
+<section class="wrap" id="ending"><div class="section-kicker">before you go</div><h2 class="section-title">One last thing…</h2><p class="sub">There is one more little message waiting for you.</p>
+<div id="finalCountdown" class="final-countdown" aria-live="polite"></div>
+<figure id="finalGreetingCard" class="greeting-card-frame final-greeting-card">
+  <img src="https://raw.githubusercontent.com/Cobra546/A-new-year-a-new-chapter/main/InShot_20261213_234110140.jpg" alt="Dreamy Happy New Year 2027 greeting card for Keeno" loading="lazy">
+  <figcaption>A little surprise, made with love. ♡</figcaption>
+</figure><div style="text-align:center"><button class="btn" id="lastBtn" type="button">Open the last surprise ♡</button></div><div class="last-message">Thank you for making this year the best. I'm so grateful for you, for every little moment, and for all the memories we've made. ♡</div></section>
 <footer class="footer">✦ made of memories, wishes & a little stardust <b>Happy New Year, Keeno ♡</b>May the year ahead be kind to you.</footer>
 </main>
 <script>
@@ -198,9 +206,26 @@ document.getElementById('lastBtn').addEventListener('click',()=>{
   document.getElementById('lastBtn').textContent='One last little surprise ✧';
   revealFinale();
 });
+let greetingCountdownStarted=false;
+function startGreetingCountdown(){
+  if(greetingCountdownStarted)return;
+  greetingCountdownStarted=true;
+  const counter=document.getElementById('finalCountdown');
+  const card=document.getElementById('finalGreetingCard');
+  let remaining=5;
+  counter.textContent='A little surprise in… '+remaining;
+  const timer=setInterval(()=>{
+    remaining--;
+    if(remaining>0){counter.textContent='A little surprise in… '+remaining;return;}
+    clearInterval(timer);
+    counter.textContent='Just for you, Keeno ♡';
+    card.classList.add('show');
+  },1000);
+}
 document.getElementById('finaleClose').addEventListener('click',()=>{
   const finale=document.getElementById('finale');finale.classList.remove('show');
   finale.setAttribute('aria-hidden','true');setTimeout(()=>{finale.style.display='none'},850);
+  startGreetingCountdown();
 });
 const VOICE_URL='https://bhtyestavehwaymfozxw.supabase.co/functions/v1/keeno-voice-admin';
 const GROUP_STORAGE_KEY='keenoSubmissionGroupId';

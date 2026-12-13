@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#24172f">
+<title>Keeno's Little Corner ♡</title>
+<style>
+:root{--pink:#f5b8d8;--lilac:#cdb8ff;--ink:#fff4fb;--muted:#d8c3dc}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 18% 5%,#69486f 0,transparent 34%),radial-gradient(ellipse at 85% 35%,#493b70 0,transparent 35%),linear-gradient(145deg,#1c172b,#32213d 55%,#201a35);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(1px 1px at 12% 22%,white 99%,transparent),radial-gradient(1px 1px at 78% 14%,white 99%,transparent),radial-gradient(2px 2px at 44% 68%,#f8d8ff 99%,transparent),radial-gradient(1px 1px at 91% 81%,white 99%,transparent);background-size:230px 210px}
+main{position:relative;z-index:1;width:min(100% - 34px,850px);margin:auto;padding:55px 0 70px;text-align:center}
+.moon{font-size:48px;color:#f7d9ff}.eyebrow{font:11px Arial,sans-serif;letter-spacing:.23em;text-transform:uppercase;color:#e6cde8}
+h1{font-weight:400;font-size:clamp(43px,9vw,76px);line-height:1.08;margin:17px 0 12px}
+h1 em{color:var(--pink);font-weight:400}
+.intro{max-width:570px;margin:0 auto 34px;color:var(--muted);line-height:1.85;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;text-align:left}
+.note{min-height:185px;border:1px solid #ffffff30;border-radius:20px;padding:22px;background:linear-gradient(135deg,#ffffff19,#ffffff08);box-shadow:0 18px 45px #08041130;backdrop-filter:blur(14px);color:var(--ink);cursor:pointer;text-align:left;transition:transform .25s,border-color .25s}
+.note:hover{transform:translateY(-4px);border-color:#f5b8d899}
+.note .symbol{display:block;color:var(--pink);font-size:28px;margin-bottom:13px}
+.note b{font-weight:400;font-size:19px}
+.note small{display:block;font:11px Arial,sans-serif;color:var(--muted);margin-top:10px}
+.note .inside{display:none;margin-top:15px;font-size:16px;line-height:1.75;color:#f6dced}
+.note.open .inside{display:block;animation:rise .5s ease both}
+.note.open small{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.lucky{margin:28px auto 0;padding:25px 20px;max-width:600px;border:1px solid #f4c9e866;border-radius:22px;background:linear-gradient(135deg,rgba(245,184,216,.16),rgba(205,184,255,.13));box-shadow:0 16px 42px #08041130}
+.lucky h2{font-weight:400;color:#f5c4df;margin:0 0 10px;font-size:25px}
+.lucky p{color:#f3e3f0;line-height:1.7;min-height:48px}
+button{font:inherit}
+.btn{border:0;border-radius:999px;padding:12px 21px;background:linear-gradient(100deg,#f4b9d9,#cbbaff);color:#33223b;cursor:pointer;box-shadow:0 8px 28px #c9a4db33}
+.back{display:inline-block;margin-top:30px;color:#f1dced;text-decoration:none;font:12px Arial,sans-serif;letter-spacing:.08em;border-bottom:1px solid #f1dced66;padding-bottom:5px}
+.footer{margin-top:45px;color:#d9c7e0;font-size:13px;line-height:1.8}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.note{min-height:150px}main{padding-top:38px}}
+</style>
+</head>
+<body>
+<main>
+<div class="moon">☾ ✧</div>
+<div class="eyebrow">a tiny secret place, made just for you</div>
+<h1>Keeno's <em>Little Corner</em></h1>
+<p class="intro">You found the little hidden place. There are a few tiny reminders tucked in here, just for the days when you need an extra reason to smile. Take your time. ♡</p>
+<div class="grid">
+<button class="note" type="button"><span class="symbol">✉</span><b>Open when you need a smile</b><small>tap to open</small><span class="inside">Here's your reminder: you make this world a little brighter just by being in it. I hope today gives you a reason to smile. ♡</span></button>
+<button class="note" type="button"><span class="symbol">☁</span><b>Open on a difficult day</b><small>tap to open</small><span class="inside">One day at a time, Keeno. You don't have to have everything figured out. Be gentle with yourself. Better moments are still waiting. 🌷</span></button>
+<button class="note" type="button"><span class="symbol">★</span><b>A tiny appreciation note</b><small>tap to open</small><span class="inside">Thank you for every laugh, every conversation, and all the little moments that became special memories. I'm genuinely grateful for you.</span></button>
+<button class="note" type="button"><span class="symbol">♡</span><b>A wish for 2027</b><small>tap to open</small><span class="inside">May this year bring you peaceful days, exciting opportunities, kind people, and countless little things that make life beautiful. ✨</span></button>
+</div>
+<div class="lucky">
+<h2>A little star for you ✧</h2>
+<p id="starMessage">Tap below and let a tiny wish find you.</p>
+<button class="btn" id="wishBtn" type="button">Pick a little wish</button>
+</div>
+<a class="back" href="./">← back to our New Year surprise</a>
+<div class="footer">A little corner of the universe, saved for Keeno. ♡</div>
+</main>
+<script>
+if(sessionStorage.getItem('keenoGiftUnlocked')!=='yes'){location.replace('./')}
+document.querySelectorAll('.note').forEach(note=>note.addEventListener('click',()=>note.classList.toggle('open')));
+const wishes=[
+"May something unexpectedly lovely happen to you today. ♡",
+"Never forget how much goodness you bring into the little moments.",
+"May your favourite dreams find their way closer this year. ✨",
+"Here's a reminder to celebrate yourself, even for the small wins.",
+"May you always find reasons to laugh until your cheeks hurt.",
+"Whatever this year brings, I hope it brings you plenty of peace and happiness. 🌷"
+];
+document.getElementById('wishBtn').addEventListener('click',()=>{
+ const message=wishes[Math.floor(Math.random()*wishes.length)];
+ document.getElementById('starMessage').textContent=message;
+});
+</script>
+</body>
+</html>

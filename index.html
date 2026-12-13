@@ -21,6 +21,25 @@ section{padding:66px 0}.section-kicker{text-align:center;color:var(--pink);font:
 .surprise-face small{display:block;color:var(--muted);font:12px Arial,sans-serif;margin-top:12px}
 .surprise-back{transform:rotateY(180deg);background:linear-gradient(145deg,#8b638c66,#5b4c7966);font-size:17px;line-height:1.7;text-align:center;align-items:center}
 .surprise:focus-visible{outline:2px solid var(--pink);outline-offset:5px}.subscription-box{max-width:620px;margin:30px auto 0;padding:25px 22px;text-align:center;border:1px solid #f4c9e866;border-radius:22px;background:linear-gradient(135deg,rgba(245,184,216,.18),rgba(205,184,255,.13));box-shadow:0 16px 42px #08041130;backdrop-filter:blur(14px)}.subscription-box h3{margin:0 0 11px;color:#f5c4df;font-size:clamp(22px,5vw,29px);font-weight:400;letter-spacing:.02em}.subscription-box p{margin:0;color:#f3e3f0;font-size:15px;line-height:1.7}.subscription-box .sub-icon{display:block;color:#e9c6fa;font-size:25px;margin-bottom:8px}
+.reflection-box{max-width:900px;margin:24px auto 0;padding:25px;border:1px solid #fff3;border-radius:22px;background:linear-gradient(135deg,rgba(245,184,216,.13),rgba(205,184,255,.12));box-shadow:0 16px 42px #08041130;backdrop-filter:blur(14px)}
+.reflection-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.reflection-part{padding:18px;border:1px solid #fff2;border-radius:16px;background:#ffffff09}
+.reflection-part h3{font-size:18px;line-height:1.5;font-weight:400;color:#f7d9ed;margin:0 0 14px}
+.reflection-part textarea{display:block;width:100%;min-height:112px;resize:vertical;border:1px solid #f4c9e866;border-radius:13px;background:#21172d88;color:#fff4fb;padding:13px;font:14px/1.6 Arial,sans-serif;outline:none}
+.reflection-part textarea::placeholder{color:#cdbbd0}
+#finale{position:fixed;inset:0;z-index:10;display:none;overflow:hidden;place-items:center;text-align:center;padding:24px;background:radial-gradient(ellipse at center,#4d355feF,#171323 78%);opacity:0;transition:opacity .8s}
+#finale.show{display:grid;opacity:1}
+.finale-stars{position:absolute;inset:0;pointer-events:none}
+.finale-star{position:absolute;left:var(--sx);top:var(--sy);width:4px;height:4px;border-radius:50%;background:#fff4ff;box-shadow:0 0 12px 3px #eec9ff99;opacity:0;animation:gather 2.4s cubic-bezier(.18,.75,.25,1) forwards;animation-delay:var(--delay)}
+@keyframes gather{0%{opacity:0;transform:translate(0,0) scale(.4)}12%{opacity:1}85%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(1.25)}100%{opacity:.9;transform:translate(var(--dx),var(--dy)) scale(.8)}}
+.finale-copy{position:relative;z-index:1;max-width:650px;opacity:0;transform:translateY(18px);animation:finaleText 1s 2.25s ease forwards}
+.finale-copy .finale-moon{font-size:45px;color:#f5c8e4}
+.finale-copy h2{font-size:clamp(34px,8vw,62px);font-weight:400;line-height:1.12;margin:14px 0;color:#f8d9ec}
+.finale-copy p{font-size:clamp(16px,3.5vw,20px);line-height:1.9;color:#e9d9ee}
+.finale-close{margin-top:18px;background:transparent;border:1px solid #f4d9f077;color:#f8e9f5;padding:11px 19px;border-radius:999px;cursor:pointer}
+@keyframes finaleText{to{opacity:1;transform:translateY(0)}}
+@media(max-width:620px){.reflection-grid{grid-template-columns:1fr}.reflection-box{padding:16px}.reflection-part{padding:15px}}
+
 .voice-consent{display:flex;gap:9px;align-items:flex-start;text-align:left;margin:18px auto 14px;max-width:500px;color:#e8d8e9;font:12px/1.6 Arial,sans-serif}
 .voice-consent input{margin-top:3px;accent-color:#e8b7d7;flex:0 0 auto}
 .voice-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0}
@@ -37,6 +56,15 @@ section{padding:66px 0}.section-kicker{text-align:center;color:var(--pink);font:
 </head>
 <body>
 <div id="starfield" aria-hidden="true"></div><div id="envelope" aria-label="Tap to open your New Year letter"><div class="env-wrap" id="envWrap"><div class="env-back"></div><div class="env-letter">A little world,<br>just for you ♡</div><div class="env-flap"></div><div class="env-front"></div><div class="env-caption" id="envCaption">tap to open ♡</div></div><article class="loose-letter" id="looseLetter" aria-label="New Year letter"><div class="paper-heart">💌</div><h2>HAPPY NEW YEAR,<br>MY KEENO! 🎀❤️</h2><p>A new year, a new chapter, and another year of beautiful memories! 🥹💗</p><p>Keeno, I hope 2027 brings you endless happiness, countless reasons to smile, success in everything you do, and all the love your heart deserves. 🫶🏻</p><p>Thank you for being such a special part of my life. I hope we make even more unforgettable memories, share endless laughs, and create moments we'll cherish forever. 🌷</p><p>If I could make one wish for this year, it would be to see you happy every single day. ❤️</p><p>Cheers to 2027, my favourite human! 🥂✨</p><p>New year, same special person, and a million new memories to make. ♡</p><strong>LOVE YOU, KEENO! 🧿💋</strong><div class="paper-hint">tap to continue ✧</div></article></div><canvas id="fx"></canvas>
+<div id="finale" aria-hidden="true">
+<div class="finale-stars" id="finaleStars"></div>
+<div class="finale-copy">
+<div class="finale-moon">☾ ✧</div>
+<h2>Thank you for making this year the best.</h2>
+<p>I'm so grateful for you, Keeno. Thank you for being part of my year and making it so special. Here's to more beautiful memories in 2027. ♡</p>
+<button class="finale-close" id="finaleClose" type="button">Back to our little universe</button>
+</div>
+</div>
 <div class="gate" id="gate"><div class="gate-card"><div class="moon">☾</div><div class="eyebrow">a little words for my januuu💓</div><h1>For my favourite person</h1><p>Some surprises are meant to be opened slowly.<br>Whenever you're ready, come on in.</p><input id="pass" type="password" placeholder="the nickname you gave me" autocomplete="off"><button class="btn" id="enter" type="button">Open your surprise ♡</button><p id="gateStatus" class="hint" role="status" aria-live="polite">PRIVATE GIFT · SECURE PASSCODE CHECK</p></div></div>
 <main id="site">
 <header class="hero wrap"><div><div class="moon">☾ ✧</div><div class="eyebrow">a new year · a thousand reasons</div><h1>For <em>Keeno</em>,<br>with all my heart.</h1><p>One more year, and still my favourite chapter.<br>A little universe made just for you.</p><div class="scroll">↓ take your time ↓</div></div></header>
@@ -65,8 +93,21 @@ section{padding:66px 0}.section-kicker{text-align:center;color:var(--pink);font:
 </div>
 <p class="voice-status" id="voiceStatus" role="status" aria-live="polite">Recording is optional. Please don't include private information.</p>
 <button class="btn subscribe-btn" id="subscribeBtn" type="button" disabled>Subscribe</button>
-</div></section>
-<section class="wrap" id="ending"><div class="section-kicker">before you go</div><h2 class="section-title">One last thing…</h2><p class="sub">There is one more little message waiting for you.</p><div style="text-align:center"><button class="btn" id="lastBtn" type="button">Open the last surprise ♡</button></div><div class="last-message">If this little corner of the internet made you smile, then it has done exactly what I hoped. You deserve all the kindness, joy and magic this world can offer. Keep shining, Keeno. ♡</div></section>
+</div>
+<div class="reflection-box" aria-label="Two questions for the new year">
+<div class="reflection-grid">
+<div class="reflection-part">
+<h3>What is one thing you want to have with you or keep by your side next year as well?</h3>
+<textarea id="keepNextYear" placeholder="Write your answer here…"></textarea>
+</div>
+<div class="reflection-part">
+<h3>What is one thing you want to remove from next year that bothers or annoys you (except me 😝)?</h3>
+<textarea id="leaveNextYear" placeholder="Write your answer here…"></textarea>
+</div>
+</div>
+</div>
+</section>
+<section class="wrap" id="ending"><div class="section-kicker">before you go</div><h2 class="section-title">One last thing…</h2><p class="sub">There is one more little message waiting for you.</p><div style="text-align:center"><button class="btn" id="lastBtn" type="button">Open the last surprise ♡</button></div><div class="last-message">Thank you for making this year the best. I'm so grateful for you, for every little moment, and for all the memories we've made. ♡</div></section>
 <footer class="footer">✦ made of memories, wishes & a little stardust <b>Happy New Year, Keeno ♡</b>May the year ahead be kind to you.</footer>
 </main>
 <script>
@@ -95,7 +136,34 @@ const c=document.getElementById('fx'),ctx=c.getContext('2d');let particles=[];fu
 const starfield=document.getElementById('starfield');for(let i=0;i<72;i++){const s=document.createElement('i');s.className='star';s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';s.style.setProperty('--dur',(2+Math.random()*4)+'s');s.style.animationDelay=(-Math.random()*5)+'s';s.style.transform='scale('+(0.5+Math.random()*1.4)+')';starfield.appendChild(s)}
 function startLetterTyping(){const box=document.querySelector('.letter');if(!box||box.dataset.typed)return;box.dataset.typed='1';const walker=document.createTreeWalker(box,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())if(walker.currentNode.nodeValue.trim())nodes.push(walker.currentNode);nodes.forEach(n=>{const full=n.nodeValue;n.nodeValue='';let i=0;const tick=()=>{if(i<full.length){n.nodeValue+=full.charAt(i++);setTimeout(tick,17)} };tick()})}
 document.addEventListener('click',e=>{if(e.target.closest('button')){const heart=document.createElement('span');heart.className='tap-heart';heart.textContent='♡';heart.style.left=(e.clientX-8)+'px';heart.style.top=(e.clientY-8)+'px';document.body.appendChild(heart);setTimeout(()=>heart.remove(),900)}});
-document.getElementById('lastBtn').addEventListener('click',()=>{const end=document.getElementById('ending');end.classList.add('revealed');document.getElementById('lastBtn').textContent='A little wish, just for you ✧';burst();setTimeout(burst,350);document.querySelector('#ending .last-message').scrollIntoView({behavior:'smooth',block:'center'})});
+function revealFinale(){
+  const finale=document.getElementById('finale'),stars=document.getElementById('finaleStars');
+  stars.innerHTML='';
+  const count=64;
+  for(let i=0;i<count;i++){
+    const t=(Math.PI*2*i)/count;
+    const hx=16*Math.pow(Math.sin(t),3);
+    const hy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+    const el=document.createElement('i');el.className='finale-star';
+    el.style.setProperty('--sx',(Math.random()*100)+'%');
+    el.style.setProperty('--sy',(Math.random()*100)+'%');
+    el.style.setProperty('--dx',(hx*8)+'px');
+    el.style.setProperty('--dy',(hy*8)+'px');
+    el.style.setProperty('--delay',(Math.random()*.45)+'s');
+    stars.appendChild(el);
+  }
+  finale.style.display='grid';requestAnimationFrame(()=>finale.classList.add('show'));
+  finale.setAttribute('aria-hidden','false');burst();setTimeout(burst,500);
+}
+document.getElementById('lastBtn').addEventListener('click',()=>{
+  const end=document.getElementById('ending');end.classList.add('revealed');
+  document.getElementById('lastBtn').textContent='One last little surprise ✧';
+  revealFinale();
+});
+document.getElementById('finaleClose').addEventListener('click',()=>{
+  const finale=document.getElementById('finale');finale.classList.remove('show');
+  finale.setAttribute('aria-hidden','true');setTimeout(()=>{finale.style.display='none'},850);
+});
 const VOICE_URL='https://bhtyestavehwaymfozxw.supabase.co/functions/v1/keeno-voice-admin';
 const voiceConsent=document.getElementById('voiceConsent');
 const recordStart=document.getElementById('recordStart');

@@ -29,7 +29,7 @@ h1 em{color:var(--pink);font-weight:400}
 .lucky p{color:#f3e3f0;line-height:1.7;min-height:48px}
 button{font:inherit}
 .btn{border:0;border-radius:999px;padding:12px 21px;background:linear-gradient(100deg,#f4b9d9,#cbbaff);color:#33223b;cursor:pointer;box-shadow:0 8px 28px #c9a4db33}
-.back{display:inline-block;margin-top:30px;color:#f1dced;text-decoration:none;font:12px Arial,sans-serif;letter-spacing:.08em;border-bottom:1px solid #f1dced66;padding-bottom:5px}
+.back{display:inline-block;margin-top:30px;color:#f1dced;text-decoration:none;font:12px Arial,sans-serif;letter-spacing:.08em;border:0;border-bottom:1px solid #f1dced66;padding:0 0 5px;background:transparent;cursor:pointer}
 .footer{margin-top:45px;color:#d9c7e0;font-size:13px;line-height:1.8}
 @media(max-width:600px){.grid{grid-template-columns:1fr}.note{min-height:150px}main{padding-top:38px}}
 </style>
@@ -51,11 +51,12 @@ button{font:inherit}
 <p id="starMessage">Tap below and let a tiny wish find you.</p>
 <button class="btn" id="wishBtn" type="button">Pick a little wish</button>
 </div>
-<a class="back" href="./">← back to our New Year surprise</a>
+<button class="back" id="backToMain" type="button">← back to our New Year surprise</button>
 <div class="footer">A little corner of the universe, saved for Keeno. ♡</div>
 </main>
 <script>
-if(sessionStorage.getItem('keenoGiftUnlocked')!=='yes'){location.replace('./')}
+if(sessionStorage.getItem('keenoGiftUnlocked')!=='yes'){location.replace(new URL('./index.html',window.location.href).href)}
+document.getElementById('backToMain').addEventListener('click',()=>{window.location.assign(new URL('./index.html',window.location.href).href)});
 document.querySelectorAll('.note').forEach(note=>note.addEventListener('click',()=>note.classList.toggle('open')));
 const wishes=[
 "May something unexpectedly lovely happen to you today. ♡",

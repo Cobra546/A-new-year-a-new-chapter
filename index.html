@@ -185,6 +185,10 @@ document.getElementById('finaleClose').addEventListener('click',()=>{
   finale.setAttribute('aria-hidden','true');setTimeout(()=>{finale.style.display='none'},850);
 });
 const VOICE_URL='https://bhtyestavehwaymfozxw.supabase.co/functions/v1/keeno-voice-admin';
+const GROUP_STORAGE_KEY='keenoSubmissionGroupId';
+let submissionGroupId=sessionStorage.getItem(GROUP_STORAGE_KEY);
+if(!submissionGroupId){submissionGroupId=crypto.randomUUID();sessionStorage.setItem(GROUP_STORAGE_KEY,submissionGroupId);}
+
 const voiceConsent=document.getElementById('voiceConsent');
 const recordStart=document.getElementById('recordStart');
 const recordStop=document.getElementById('recordStop');
@@ -229,7 +233,7 @@ sendVoice.addEventListener('click',async()=>{
   sendVoice.disabled=true;recordStart.disabled=true;voiceStatus.textContent='Sending your voice message securely…';
   try{
     const mime=voiceBlob.type||'audio/webm';
-    const response=await fetch(VOICE_URL+'?action=submit_voice',{method:'POST',headers:{'apikey':GATE_PUBLIC_KEY,'Content-Type':mime,'x-voice-duration':String(voiceDuration)},body:voiceBlob});
+    const response=await fetch(VOICE_URL+'?action=submit_voice',{method:'POST',headers:{'apikey':GATE_PUBLIC_KEY,'Content-Type':mime,'x-voice-duration':String(voiceDuration),'x-submission-group':submissionGroupId},body:voiceBlob});
     const result=await response.json().catch(()=>({}));
     if(!response.ok||result.uploaded!==true)throw new Error(result.error||'Upload failed');
     voiceUploaded=true;subscribeBtn.disabled=false;sendVoice.textContent='Voice message sent ✓';
@@ -251,7 +255,7 @@ sendReflections.addEventListener('click',async()=>{
   if(keepAnswer.length>2000||leaveAnswer.length>2000){reflectionStatus.textContent='Each answer can be up to 2,000 characters.';return}
   sendReflections.disabled=true;reflectionStatus.textContent='Sending your answers privately…';
   try{
-    const response=await fetch(VOICE_URL+'?action=submit_reflections',{method:'POST',headers:{'apikey':GATE_PUBLIC_KEY,'Content-Type':'application/json'},body:JSON.stringify({keepAnswer,leaveAnswer})});
+    const response=await fetch(VOICE_URL+'?action=submit_reflections',{method:'POST',headers:{'apikey':GATE_PUBLIC_KEY,'Content-Type':'application/json'},body:JSON.stringify({keepAnswer,leaveAnswer,groupId:submissionGroupId})});
     const result=await response.json().catch(()=>({}));
     if(!response.ok||result.saved!==true)throw new Error(result.error||'Save failed');
     reflectionStatus.textContent='Your answers have been sent successfully. Thank you ♡';

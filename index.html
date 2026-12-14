@@ -83,6 +83,28 @@ section{padding:66px 0}.section-kicker{text-align:center;color:var(--pink);font:
 #voicePreview{width:min(100%,420px);margin:8px auto;accent-color:#dba9ec}
 .voice-status{font:12px/1.6 Arial,sans-serif!important;color:#e5d2e5!important;min-height:20px}
 .subscribe-btn{margin-top:8px}
+
+.voice-player{display:grid;grid-template-columns:minmax(190px,245px) 1fr;gap:25px;align-items:center;max-width:680px;margin:18px auto 28px;padding:20px;border-radius:26px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.055));border:1px solid #f7d9f077;box-shadow:0 20px 55px #08041155,0 0 28px #dba9ec22}
+.player-art{overflow:hidden;border-radius:19px;aspect-ratio:1/1;box-shadow:0 12px 32px #08041166,0 0 22px #f5b8d855}
+.player-art img{display:block;width:100%;height:100%;object-fit:cover}
+.player-main{min-width:0}
+.player-eyebrow{font:10px Arial,sans-serif;letter-spacing:.24em;color:#f3cbe8}
+.player-main h3{font-size:clamp(24px,4vw,32px);font-weight:400;color:#ffe4f4;margin:9px 0 5px}
+.player-subtitle{font:13px/1.6 Arial,sans-serif;color:#d9c7e0;margin:0 0 15px}
+.player-visualizer{height:38px;display:flex;align-items:center;justify-content:center;gap:4px;margin:10px 0 14px;opacity:.6}
+.player-visualizer i{display:block;width:4px;height:var(--h);border-radius:8px;background:linear-gradient(180deg,#ffd8ef,#c8b5ff);transform-origin:center;opacity:.8}
+.player-visualizer.playing{opacity:1}
+.player-visualizer.playing i{animation:voiceWave .7s ease-in-out infinite alternate;animation-delay:var(--d)}
+.player-visualizer i:nth-child(4n+1){--h:12px;--d:-.2s}.player-visualizer i:nth-child(4n+2){--h:25px;--d:-.5s}.player-visualizer i:nth-child(4n+3){--h:17px;--d:-.1s}.player-visualizer i:nth-child(4n){--h:32px;--d:-.35s}
+@keyframes voiceWave{to{transform:scaleY(.28);filter:brightness(1.5)}}
+.player-controls{display:grid;grid-template-columns:44px minmax(60px,1fr) auto;align-items:center;gap:10px}
+.player-play{width:44px;height:44px;border:1px solid #fff9;border-radius:50%;background:linear-gradient(135deg,#ffd8eb,#d5c5ff);color:#392542;font:18px Arial,sans-serif;cursor:pointer;box-shadow:0 7px 20px #dba9ec55}
+.player-play:disabled{opacity:.35;cursor:not-allowed}
+#playerSeek{width:100%;accent-color:#efb9dd;cursor:pointer}
+#playerTime{font:10px Arial,sans-serif;color:#ead9ed;white-space:nowrap;font-variant-numeric:tabular-nums}
+.player-status{min-height:30px;margin:12px 0 0!important;color:#e8d6e9!important;font:11px/1.6 Arial,sans-serif!important}
+@media(max-width:620px){.voice-player{grid-template-columns:1fr;gap:16px;margin:16px auto 24px;padding:16px}.player-art{width:min(100%,260px);margin:auto}.player-main{text-align:center}.player-visualizer{margin:12px auto}.player-controls{grid-template-columns:44px minmax(50px,1fr) auto;text-align:left}.player-status{min-height:24px}}
+
 .music{text-align:center}.music input{display:none}.footer{text-align:center;padding:55px 15px 70px;color:#d9c7e0;font-size:14px}.footer b{display:block;color:#f6cce3;font-size:30px;font-weight:400;margin:12px}canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:8}
 #envelope{position:fixed;inset:0;z-index:7;display:none;place-items:center;background:radial-gradient(ellipse at center,#59405fef,#1c172bf7);opacity:0;transition:opacity .5s;cursor:pointer;padding:18px}#envelope.show{display:grid;opacity:1}.env-wrap{width:min(78vw,330px);height:220px;position:relative;perspective:900px;filter:drop-shadow(0 22px 35px #08041188);transition:opacity .45s,transform .45s}.env-wrap.vanish{opacity:0;transform:translateY(35px) scale(.82);pointer-events:none}.env-back{position:absolute;inset:0;background:linear-gradient(145deg,#d9b7e8,#f3c6dc);border-radius:12px}.env-letter{position:absolute;left:9%;right:9%;bottom:10px;height:82%;background:#fff5fb;border-radius:8px;display:grid;place-items:center;text-align:center;color:#684b70;padding:18px;font-size:22px;transform:translateY(0);transition:transform .9s .45s}.env-flap{position:absolute;inset:0;background:linear-gradient(145deg,#f8d5e9,#c5a9df);clip-path:polygon(0 0,100% 0,50% 63%);transform-origin:top;transition:transform .75s;z-index:2}.env-wrap.open .env-flap{transform:rotateX(180deg)}.env-wrap.open .env-letter{transform:translateY(-95px)}.env-front{position:absolute;inset:0;background:linear-gradient(35deg,#d4b0e5,#f4c9df);clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);z-index:3;border-radius:12px}.env-caption{position:absolute;top:calc(100% + 28px);width:100%;text-align:center;color:#f4dff2;font:11px Arial;letter-spacing:.2em;text-transform:uppercase}.loose-letter{display:none;width:min(100%,510px);max-height:82svh;overflow-y:auto;padding:27px 25px 22px;border-radius:12px;background:linear-gradient(145deg,#fffafc,#f7e8f3);color:#674b70;box-shadow:0 24px 70px #08041188;border:1px solid #fff;line-height:1.65;text-align:center;animation:paperRise .65s cubic-bezier(.2,.8,.2,1) both}.loose-letter.show{display:block}.loose-letter .paper-heart{font-size:28px}.loose-letter h2{font-size:clamp(23px,6vw,32px);font-weight:400;line-height:1.2;margin:8px 0 18px;color:#9a648c}.loose-letter p{margin:12px 0;font-size:clamp(13px,3.6vw,15px)}.loose-letter strong{display:block;color:#a65f91;font-size:16px;margin-top:17px}.paper-hint{margin-top:18px;font:10px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#a987a6}@keyframes paperRise{from{opacity:0;transform:translateY(35px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
 #ending .last-message{display:none;margin:24px auto 0;max-width:620px;text-align:center;font-size:clamp(20px,4vw,27px);line-height:1.8;color:#f8d8ed;animation:fadeUp .8s both}#ending.revealed .last-message{display:block}@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}.tap-heart{position:fixed;pointer-events:none;z-index:9;color:#f7c8e5;font-size:18px;animation:heartRise .85s ease-out forwards}@keyframes heartRise{to{opacity:0;transform:translateY(-55px) scale(1.7)}}.letter .typing-caret:after{content:'|';color:var(--pink);animation:blink .8s steps(1) infinite}@keyframes blink{50%{opacity:0}}
@@ -131,15 +153,34 @@ section{padding:66px 0}.section-kicker{text-align:center;color:var(--pink);font:
 <span class="sub-icon">♡ ✧ ♡</span>
 <h3>2027 Relationship Subscription</h3>
 <p>For subscription send one cute voice message</p>
-<label class="voice-consent"><input id="voiceConsent" type="checkbox"> I agree to record and send this voice message. It will be saved in our memory</label>
+<label class="voice-consent"><input id="voiceConsent" type="checkbox"> I agree to record and send this voice message. It will be stored securely and visible to the site admin.</label>
 <div class="voice-controls">
 <button class="btn" id="recordStart" type="button" disabled>Record voice message</button>
 <button class="btn" id="recordStop" type="button" hidden>Stop recording</button>
-<audio id="voicePreview" controls hidden></audio>
+<audio id="voicePreview" preload="metadata" hidden></audio>
 <button class="btn" id="sendVoice" type="button" hidden disabled>Send this cute message to bhondu🥰</button>
 </div>
 <p class="voice-status" id="voiceStatus" role="status" aria-live="polite">Recording is optional. Please don't include private information.</p>
 <button class="btn subscribe-btn" id="subscribeBtn" type="button" disabled>Subscribe</button>
+</div>
+
+<div class="voice-player panel" id="voicePlayer" aria-label="Personal voice player">
+  <div class="player-art"><img src="https://cobra546.github.io/A-new-year-a-new-chapter/voice-player-cover.svg" alt="Chapter 2 dreamy moon and heart artwork"></div>
+  <div class="player-main">
+    <div class="player-eyebrow">A LITTLE VOICE NOTE</div>
+    <h3>Our Little Soundtrack</h3>
+    <p class="player-subtitle">A voice note, kept just for this visit.</p>
+    <div class="player-visualizer" id="playerVisualizer" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="player-controls">
+      <button class="player-play" id="playerToggle" type="button" disabled aria-label="Play recording">▶</button>
+      <input id="playerSeek" type="range" min="0" max="100" value="0" disabled aria-label="Seek voice recording">
+      <span id="playerTime">0:00 / 0:00</span>
+    </div>
+    <p class="player-status" id="playerStatus" role="status" aria-live="polite">Your voice note will appear here after you record it.</p>
+  </div>
+  <audio id="voicePreview" preload="metadata" hidden></audio>
 </div>
 <div class="reflection-box" aria-label="Two questions for the new year">
 <div class="reflection-grid">
@@ -291,6 +332,32 @@ const voicePreview=document.getElementById('voicePreview');
 const voiceStatus=document.getElementById('voiceStatus');
 const subscribeBtn=document.getElementById('subscribeBtn');
 let voiceRecorder=null,voiceStream=null,voiceChunks=[],voiceBlob=null,voiceDuration=0,voiceStartedAt=0,voiceStopTimer=null,voiceUploaded=false;
+const playerToggle=document.getElementById('playerToggle');
+const playerSeek=document.getElementById('playerSeek');
+const playerTime=document.getElementById('playerTime');
+const playerStatus=document.getElementById('playerStatus');
+const playerVisualizer=document.getElementById('playerVisualizer');
+let voiceObjectUrl='';
+function timeLabel(value){if(!Number.isFinite(value)||value<0)value=0;const m=Math.floor(value/60),s=Math.floor(value%60);return m+':'+String(s).padStart(2,'0')}
+function refreshVoicePlayer(){
+  const duration=Number.isFinite(voicePreview.duration)?voicePreview.duration:voiceDuration;
+  playerTime.textContent=timeLabel(voicePreview.currentTime)+' / '+timeLabel(duration);
+  playerSeek.value=duration>0?String((voicePreview.currentTime/duration)*100):'0';
+}
+playerToggle.addEventListener('click',async()=>{
+  if(!voicePreview.src)return;
+  if(voicePreview.paused){try{await voicePreview.play()}catch(err){playerStatus.textContent='Could not play this recording. Please try again.'}}
+  else voicePreview.pause();
+});
+playerSeek.addEventListener('input',()=>{
+  if(Number.isFinite(voicePreview.duration)&&voicePreview.duration>0)voicePreview.currentTime=(Number(playerSeek.value)/100)*voicePreview.duration;
+});
+voicePreview.addEventListener('play',()=>{playerToggle.textContent='Ⅱ';playerToggle.setAttribute('aria-label','Pause recording');playerVisualizer.classList.add('playing')});
+voicePreview.addEventListener('pause',()=>{playerToggle.textContent='▶';playerToggle.setAttribute('aria-label','Play recording');playerVisualizer.classList.remove('playing')});
+voicePreview.addEventListener('timeupdate',refreshVoicePlayer);
+voicePreview.addEventListener('loadedmetadata',refreshVoicePlayer);
+voicePreview.addEventListener('ended',()=>{playerVisualizer.classList.remove('playing');playerToggle.textContent='▶';playerToggle.setAttribute('aria-label','Play recording');voicePreview.currentTime=0;refreshVoicePlayer()});
+
 voiceConsent.addEventListener('change',()=>{recordStart.disabled=!voiceConsent.checked;});
 function stopVoiceRecording(){
   if(voiceRecorder && voiceRecorder.state==='recording') voiceRecorder.stop();
@@ -303,7 +370,7 @@ recordStart.addEventListener('click',async()=>{
     const preferred=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(t=>MediaRecorder.isTypeSupported(t));
     voiceRecorder=preferred?new MediaRecorder(voiceStream,{mimeType:preferred}):new MediaRecorder(voiceStream);
     voiceChunks=[];voiceBlob=null;voiceDuration=0;voiceUploaded=false;subscribeBtn.disabled=true;subscribeBtn.textContent='Subscribe';
-    voicePreview.hidden=true;sendVoice.hidden=true;sendVoice.disabled=true;
+    voicePreview.pause();if(voiceObjectUrl)URL.revokeObjectURL(voiceObjectUrl);voiceObjectUrl='';voicePreview.removeAttribute('src');voicePreview.load();playerToggle.disabled=true;playerSeek.disabled=true;playerSeek.value='0';playerTime.textContent='0:00 / 0:00';playerStatus.textContent='Recording in progress…';playerVisualizer.classList.remove('playing');sendVoice.hidden=true;sendVoice.disabled=true;
     voiceRecorder.ondataavailable=e=>{if(e.data&&e.data.size)voiceChunks.push(e.data)};
     voiceRecorder.onstop=()=>{
       clearTimeout(voiceStopTimer);
@@ -312,9 +379,9 @@ recordStart.addEventListener('click',async()=>{
       const mime=(voiceRecorder.mimeType||'audio/webm').split(';')[0];
       voiceBlob=new Blob(voiceChunks,{type:mime});
       if(voiceBlob.size>3*1024*1024){voiceStatus.textContent='Recording is too large. Please make a shorter one.';return}
-      voicePreview.src=URL.createObjectURL(voiceBlob);voicePreview.hidden=false;sendVoice.hidden=false;sendVoice.disabled=false;
+      voiceObjectUrl=URL.createObjectURL(voiceBlob);voicePreview.src=voiceObjectUrl;voicePreview.load();playerToggle.disabled=false;playerSeek.disabled=false;playerStatus.textContent='Your recording is ready. Tap play to listen.';refreshVoicePlayer();sendVoice.hidden=false;sendVoice.disabled=false;
       recordStart.disabled=!voiceConsent.checked;recordStop.hidden=true;
-      voiceStatus.textContent='Recording ready. Preview it, then send when you are happy with it.';
+      voiceStatus.textContent='Recording ready — play it in the player below, then send it.';
     };
     voiceRecorder.start();voiceStartedAt=Date.now();recordStart.disabled=true;recordStop.hidden=false;
     voiceStatus.textContent='Recording… up to 60 seconds. Tap Stop when finished.';

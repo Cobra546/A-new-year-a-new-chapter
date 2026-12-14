@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#24172f"><title>A New Year, A Thousand Reasons — Keeno</title>
+<style>
+:root{--ink:#fff4fb;--muted:#d8c3dc;--pink:#f5b8d8;--lilac:#cdb8ff;--night:#21172d;--panel:rgba(255,255,255,.085)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 18% 5%,#69486f 0,transparent 34%),radial-gradient(ellipse at 85% 35%,#493b70 0,transparent 35%),linear-gradient(145deg,#1c172b,#32213d 55%,#201a35);color:var(--ink);font-family:Georgia,'Times New Roman',serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(1px 1px at 12% 22%,white 99%,transparent),radial-gradient(1px 1px at 78% 14%,white 99%,transparent),radial-gradient(2px 2px at 44% 68%,#f8d8ff 99%,transparent),radial-gradient(1px 1px at 91% 81%,white 99%,transparent),radial-gradient(1px 1px at 28% 90%,white 99%,transparent);background-size:230px 210px}
+#starfield{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff4ff;box-shadow:0 0 8px 2px #e9c8ff88;animation:twinkle var(--dur) ease-in-out infinite alternate;opacity:.25}@keyframes twinkle{from{opacity:.12;transform:scale(.65)}to{opacity:.95;transform:scale(1.5)}}
+#site,.gate{position:relative;z-index:1}.panel,.surprise-face{background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.045));border:1px solid rgba(255,255,255,.23);box-shadow:inset 0 1px 0 #ffffff20,0 18px 50px #08041135;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.btn,.file-btn{transition:transform .25s,box-shadow .25s,filter .25s}.btn:hover,.file-btn:hover{transform:translateY(-3px);box-shadow:0 12px 35px #dba9ec66;filter:brightness(1.08)}
+button,input{font:inherit}.gate{min-height:100svh;display:grid;place-items:center;padding:24px}
+.new-year-lock{position:fixed;inset:0;z-index:30;display:grid;place-items:center;min-height:100svh;padding:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 12%,#77527d 0%,#40304f 38%,#21192f 72%,#15111f 100%);text-align:center}
+.new-year-lock:before,.new-year-lock:after{content:"✧  ·  ✦  ·  ✧  ·  ✦  ·  ✧";position:absolute;left:0;right:0;color:#f7d8f0;opacity:.32;letter-spacing:1.1em;font-size:14px;pointer-events:none}
+.new-year-lock:before{top:9%}.new-year-lock:after{bottom:8%}
+.new-year-lock-card{position:relative;width:min(100%,520px);padding:clamp(32px,7vw,50px) clamp(20px,6vw,38px);border:1px solid #ffe5f39c;border-radius:32px;background:linear-gradient(145deg,rgba(255,238,250,.19),rgba(255,255,255,.055) 48%,rgba(205,181,255,.12));box-shadow:inset 0 1px 0 #fff8,inset 0 0 0 7px #fff1,0 30px 90px #08041199,0 0 55px #f2bde744;backdrop-filter:blur(20px)}
+.new-year-lock-card:before{content:"";position:absolute;inset:10px;border:1px solid #f8d7f044;border-radius:23px;pointer-events:none}
+.new-year-lock-card .moon{font-size:48px;color:#ffe5f5;text-shadow:0 0 25px #f6c7f2aa}
+.new-year-lock .eyebrow{color:#f3d5ee}
+.new-year-lock h1{margin:17px 0 12px;font-size:clamp(42px,10vw,62px);font-weight:400;letter-spacing:.015em;color:#ffe7f4;text-shadow:0 4px 25px #f5b8d855}
+.new-year-lock p{max-width:370px;margin:0 auto;color:#f4e4f2;line-height:1.85}
+.new-year-timer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,2vw,12px);margin:30px 0 24px}
+.new-year-timer .time-unit{position:relative;padding:17px 5px 15px;border:1px solid #ffe4f077;border-radius:19px;background:linear-gradient(155deg,#fff2 0%,#ffffff08 55%,#dcbcf21a 100%);box-shadow:inset 0 1px 0 #fff5,0 10px 25px #09051235}
+.new-year-timer strong{display:block;font-size:clamp(25px,6vw,39px);font-weight:500;color:#fff4fb;font-variant-numeric:tabular-nums;text-shadow:0 0 18px #f5b8d877}
+.new-year-timer span{display:block;margin-top:7px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#e7d3e9}
+.new-year-lock-note{color:#f9d8ed;font-size:11px;letter-spacing:.24em;text-shadow:0 0 18px #f5b8d866}
+@media(max-width:390px){.new-year-lock-card{padding:30px 15px}.new-year-timer{gap:5px}.new-year-timer .time-unit{padding:14px 3px}.new-year-timer span{font-size:8px;letter-spacing:.1em}}
+.gate-card{width:min(100%,440px);text-align:center;padding:42px 28px;border:1px solid #f6d8ef55;border-radius:28px;background:linear-gradient(145deg,#ffffff16,#ffffff08);box-shadow:0 24px 90px #08041177;backdrop-filter:blur(14px)}.moon{font-size:44px;color:#f7d9ff}.eyebrow{letter-spacing:.22em;text-transform:uppercase;font:11px Arial,sans-serif;color:#e6cde8}.gate h1,.hero h1{font-weight:400;line-height:1.1}.gate h1{font-size:clamp(36px,9vw,54px);margin:16px 0}.gate p{color:var(--muted);line-height:1.7}.gate input{width:100%;padding:15px 17px;border-radius:999px;border:1px solid #f6d8ef66;background:#21172d99;color:white;text-align:center;outline:none;margin:15px 0}.btn{border:0;border-radius:999px;padding:13px 23px;background:linear-gradient(100deg,#f4b9d9,#cbbaff);color:#33223b;cursor:pointer;box-shadow:0 8px 28px #c9a4db33}.hint{font:11px Arial,sans-serif!important;color:#bda9c8!important;margin-top:18px}
+#site{display:none}.wrap{width:min(100% - 34px,940px);margin:auto}
+.greeting-card-frame{width:min(100%,700px);margin:22px auto 0;padding:12px;border:1px solid #f8d7f077;border-radius:28px;background:linear-gradient(135deg,rgba(255,220,241,.13),rgba(210,190,255,.13));box-shadow:0 18px 55px #08041155,0 0 32px #f4bce733;backdrop-filter:blur(12px)}
+.greeting-card-frame img{display:block;width:100%;height:auto;border-radius:19px;box-shadow:0 8px 28px #08041155}
+.greeting-card-frame figcaption{text-align:center;padding:14px 8px 3px;color:#f6dced;font-size:14px;letter-spacing:.04em}
+.final-countdown{min-height:42px;margin:14px auto 0;text-align:center;color:#ffe0f1;font-size:clamp(28px,7vw,42px);font-weight:600;text-shadow:0 0 22px #f5b8d899}
+.final-greeting-card{display:none;opacity:0;transform:translateY(18px) scale(.98)}
+.final-greeting-card.show{display:block;animation:greetingCardReveal 1.2s ease forwards}
+@keyframes greetingCardReveal{to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:620px){.greeting-card-frame{padding:8px;border-radius:22px}.greeting-card-frame img{border-radius:15px}.greeting-card-frame figcaption{font-size:13px}}
+.hero{min-height:92svh;display:grid;place-items:center;text-align:center;padding:70px 0 45px;position:relative}.hero .moon{font-size:50px}.hero h1{font-size:clamp(48px,10vw,90px);margin:18px auto 12px;max-width:850px}.hero h1 em{color:var(--pink);font-weight:400}.hero p{color:var(--muted);font-size:17px;line-height:1.8}.scroll{margin-top:36px;color:#e9d4ef;font:11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+section{padding:66px 0}.section-kicker{text-align:center;color:var(--pink);font:11px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase}.section-title{text-align:center;font-size:clamp(34px,7vw,53px);font-weight:400;margin:12px 0 30px}.sub{text-align:center;color:var(--muted);line-height:1.7;max-width:620px;margin:0 auto 28px}
+
+.panel{padding:28px;border:1px solid #fff2;border-radius:24px;background:var(--panel);backdrop-filter:blur(10px)}.letter{max-width:720px;margin:auto;font-size:19px;line-height:1.95;color:#f6e7f2}.letter p{margin:0 0 17px}.letter p:last-child{margin-bottom:0}.letter .sign{color:var(--pink);font-style:italic}.memory-tools{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px 0}.file-btn{display:inline-block;padding:11px 17px;border:1px solid #fff5;border-radius:999px;color:#f8eaf7;font:13px Arial,sans-serif;cursor:pointer}.file-btn input{display:none}.surprises{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.surprise{min-height:190px;position:relative;border:0;background:transparent;padding:0;perspective:1000px;color:#fff0fa;cursor:pointer;text-align:left}
+.surprise-inner{position:relative;display:block;width:100%;height:190px;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.2,.75,.25,1)}
+.surprise.flipped .surprise-inner{transform:rotateY(180deg)}
+.surprise-face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:22px;border:1px solid #fff3;border-radius:18px;background:linear-gradient(145deg,#ffffff18,#ffffff08);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 12px 35px #08041122}
+.surprise-face .symbol{color:var(--pink);font-size:26px;margin-bottom:12px}
+.surprise-face small{display:block;color:var(--muted);font:12px Arial,sans-serif;margin-top:12px}
+.surprise-back{transform:rotateY(180deg);background:linear-gradient(145deg,#8b638c66,#5b4c7966);font-size:17px;line-height:1.7;text-align:center;align-items:center}
+.surprise:focus-visible{outline:2px solid var(--pink);outline-offset:5px}
+.subscription-box{position:relative;isolation:isolate;overflow:hidden;max-width:680px;margin:34px auto 0;padding:34px 26px 30px;text-align:center;border:1px solid #f8d7f0a6;border-radius:28px;background:radial-gradient(ellipse at 50% -20%,#f5b8d84a,transparent 60%),linear-gradient(145deg,rgba(255,220,240,.19),rgba(205,184,255,.16) 55%,rgba(255,255,255,.07));box-shadow:inset 0 1px 0 #ffffff35,0 20px 55px #08041155,0 0 35px #dba9ec20;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.subscription-box:before{content:"";position:absolute;inset:9px;border:1px solid #f8d7f02e;border-radius:21px;pointer-events:none;z-index:-1}
+.subscription-box:after{content:"✧  ♡  ✧";display:block;margin:18px auto 0;color:#f2c9e7;font-size:14px;letter-spacing:.45em;opacity:.8}
+.subscription-box h3{margin:0 0 12px;color:#ffe0f1;font-size:clamp(24px,5.5vw,33px);font-weight:400;letter-spacing:.015em;text-shadow:0 2px 18px #f5b8d855}
+.subscription-box p{margin:0;color:#fff0fa;font-size:16px;line-height:1.75}
+.subscription-box .sub-icon{display:block;color:#ffd8ef;font-size:31px;margin-bottom:11px;text-shadow:0 0 20px #f5b8d899}
+.subscribe-btn{display:block;width:min(100%,320px);min-height:60px;margin:20px auto 2px;padding:17px 30px;font:700 17px Arial,sans-serif;letter-spacing:.035em;border:1px solid #fff9;background:linear-gradient(110deg,#ffd5e9 0%,#edbce5 48%,#d6c5ff 100%);color:#422b4c;box-shadow:0 12px 32px #e7b5e766,inset 0 1px 0 #ffffffb0;transition:transform .2s,box-shadow .2s,filter .2s}
+.subscribe-btn:not(:disabled):hover{transform:translateY(-3px) scale(1.025);box-shadow:0 16px 38px #e7b5e799}
+.subscribe-btn:disabled{opacity:.48;filter:saturate(.65);box-shadow:none}
+@media(max-width:620px){.subscription-box{padding:29px 17px 25px;margin-top:27px}.subscribe-btn{width:100%;min-height:62px;font-size:17px}}
+.reflection-box{max-width:900px;margin:24px auto 0;padding:25px;border:1px solid #fff3;border-radius:22px;background:linear-gradient(135deg,rgba(245,184,216,.13),rgba(205,184,255,.12));box-shadow:0 16px 42px #08041130;backdrop-filter:blur(14px)}
+.reflection-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.reflection-part{padding:18px;border:1px solid #fff2;border-radius:16px;background:#ffffff09}
+.reflection-part h3{font-size:18px;line-height:1.5;font-weight:400;color:#f7d9ed;margin:0 0 14px}
+.reflection-part textarea{display:block;width:100%;min-height:112px;resize:vertical;border:1px solid #f4c9e866;border-radius:13px;background:#21172d88;color:#fff4fb;padding:13px;font:14px/1.6 Arial,sans-serif;outline:none}
+.reflection-part textarea::placeholder{color:#cdbbd0}
+#finale{position:fixed;inset:0;z-index:10;display:none;overflow:hidden;place-items:center;text-align:center;padding:24px;background:radial-gradient(ellipse at center,#4d355feF,#171323 78%);opacity:0;transition:opacity .8s}
+#finale.show{display:grid;opacity:1}
+.finale-stars{position:absolute;inset:0;pointer-events:none}
+.finale-star{position:absolute;left:var(--sx);top:var(--sy);width:4px;height:4px;border-radius:50%;background:#fff4ff;box-shadow:0 0 12px 3px #eec9ff99;opacity:0;animation:gather 2.4s cubic-bezier(.18,.75,.25,1) forwards;animation-delay:var(--delay)}
+@keyframes gather{0%{opacity:0;transform:translate(0,0) scale(.4)}12%{opacity:1}85%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(1.25)}100%{opacity:.9;transform:translate(var(--dx),var(--dy)) scale(.8)}}
+.finale-copy{position:relative;z-index:1;max-width:650px;opacity:0;transform:translateY(18px);animation:finaleText 1s 2.25s ease forwards}
+.finale-copy .finale-moon{font-size:45px;color:#f5c8e4}
+.finale-copy h2{font-size:clamp(34px,8vw,62px);font-weight:400;line-height:1.12;margin:14px 0;color:#f8d9ec}
+.finale-copy p{font-size:clamp(16px,3.5vw,20px);line-height:1.9;color:#e9d9ee}
+.finale-close{margin-top:18px;background:transparent;border:1px solid #f4d9f077;color:#f8e9f5;padding:11px 19px;border-radius:999px;cursor:pointer}
+@keyframes finaleText{to{opacity:1;transform:translateY(0)}}
+@media(max-width:620px){.reflection-grid{grid-template-columns:1fr}.reflection-box{padding:16px}.reflection-part{padding:15px}}
+
+.voice-consent{display:flex;gap:9px;align-items:flex-start;text-align:left;margin:18px auto 14px;max-width:500px;color:#e8d8e9;font:12px/1.6 Arial,sans-serif}
+.voice-consent input{margin-top:3px;accent-color:#e8b7d7;flex:0 0 auto}
+.voice-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+.voice-controls .btn{font:13px Arial,sans-serif}
+.voice-controls .btn:disabled,.subscribe-btn:disabled{opacity:.35;filter:grayscale(.65);cursor:not-allowed;box-shadow:none;transform:none}
+#voicePreview{width:min(100%,420px);margin:8px auto;accent-color:#dba9ec}
+.voice-status{font:12px/1.6 Arial,sans-serif!important;color:#e5d2e5!important;min-height:20px}
+.subscribe-btn{margin-top:8px}
+
+.voice-player{position:relative;display:block;max-width:760px;margin:20px auto 30px;padding:clamp(18px,4vw,30px);overflow:hidden;border:1px solid #ffd9f0a6;border-radius:30px;background:radial-gradient(ellipse at 50% 0%,#eeb2df35,transparent 55%),linear-gradient(145deg,rgba(255,228,246,.18),rgba(112,75,135,.19) 48%,rgba(255,255,255,.055));box-shadow:inset 0 1px 0 #fff8,0 24px 65px #08041166,0 0 42px #e9aee933;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.voice-player:before{content:"";position:absolute;inset:9px;border:1px solid #ffe5f22b;border-radius:23px;pointer-events:none}
+.player-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:clamp(220px,42vw,340px);margin:0 auto 20px;isolation:isolate}
+.player-art{position:relative;z-index:2;width:clamp(190px,43vw,300px);aspect-ratio:1;border:1px solid #ffe3f4;border-radius:24px;overflow:hidden;box-shadow:0 18px 42px #08041188,0 0 32px #f5b8d877;transform:translateX(-20px)}
+.player-art:after{content:"";position:absolute;inset:8px;border:1px solid #fff8;border-radius:17px;pointer-events:none}
+.player-art img{display:block;width:100%;height:100%;object-fit:cover}
+.player-vinyl{position:absolute;z-index:1;left:calc(50% + 35px);width:clamp(180px,39vw,290px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle at center,#211326 0 2px,#34203c 3px 4px,#17101f 5px 7px);border:2px solid #c78eae;box-shadow:0 12px 35px #08041199,0 0 28px #f5b8d855;transition:transform .5s}
+.player-vinyl:before{content:"";position:absolute;inset:8%;border:1px solid #f3c8e555;border-radius:50%;box-shadow:0 0 0 2px #fff1,0 0 0 8px #0002}
+.player-vinyl:after{content:"";position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe4f5,#cf8dbb 42%,#6c426f 75%,#24172d);border:2px solid #f9d8ee;box-shadow:0 0 20px #f4b5dc88}
+.player-vinyl.playing{animation:vinylSpin 4s linear infinite}
+@keyframes vinylSpin{to{transform:rotate(360deg)}}
+.player-main{position:relative;z-index:2;min-width:0;text-align:center}
+.player-eyebrow{font:10px Arial,sans-serif;letter-spacing:.28em;color:#f8cce8;text-transform:uppercase}
+.player-main h3{font-size:clamp(25px,5vw,36px);font-weight:400;color:#ffe4f4;margin:9px 0 5px;text-shadow:0 2px 20px #f5b8d855}
+.player-subtitle{font:13px/1.6 Arial,sans-serif;color:#e4cfe8;margin:0 0 15px}
+.player-visualizer{height:52px;display:flex;align-items:center;justify-content:center;gap:4px;margin:12px 0 17px;opacity:.55}
+.player-visualizer i{display:block;width:4px;height:var(--h);border-radius:8px;background:linear-gradient(180deg,#fff0fa,#f4b6dc 50%,#c7b4ff);transform-origin:center;opacity:.9;box-shadow:0 0 8px #f4b6dc77}
+.player-visualizer.playing{opacity:1}
+.player-visualizer.playing i{animation:voiceWave .7s ease-in-out infinite alternate;animation-delay:var(--d)}
+.player-visualizer i:nth-child(4n+1){--h:17px;--d:-.2s}.player-visualizer i:nth-child(4n+2){--h:34px;--d:-.5s}.player-visualizer i:nth-child(4n+3){--h:23px;--d:-.1s}.player-visualizer i:nth-child(4n){--h:45px;--d:-.35s}
+@keyframes voiceWave{to{transform:scaleY(.28);filter:brightness(1.5)}}
+.player-timeline{display:grid;grid-template-columns:1fr auto;gap:8px 13px;align-items:center}
+#playerSeek{grid-column:1/-1;width:100%;accent-color:#f4b9dc;cursor:pointer;height:7px}
+#playerTime{font:11px Arial,sans-serif;color:#f4dff0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.player-controls{display:flex;align-items:center;justify-content:center;gap:clamp(18px,5vw,38px);margin:17px 0 0}
+.player-play{width:66px;height:66px;border:1px solid #fff;border-radius:50%;background:linear-gradient(135deg,#ffe1f1,#d8c7ff);color:#392542;font:25px Arial,sans-serif;cursor:pointer;box-shadow:0 0 0 5px #f5c9e52a,0 8px 28px #dba9ec77}
+.player-play:disabled{opacity:.35;cursor:not-allowed}
+.player-side-control{width:42px;height:42px;border:1px solid #f9d9ef77;border-radius:50%;background:#fff1;color:#ffe6f5;font-size:18px;cursor:pointer}
+.player-side-control:disabled{opacity:.35;cursor:not-allowed}
+.player-volume{display:flex;align-items:center;justify-content:center;gap:9px;margin:14px auto 0;color:#f8d9ed;font:12px Arial,sans-serif}
+#playerVolume{width:105px;accent-color:#efb9dd}
+.player-status{min-height:25px;margin:13px 0 0!important;text-align:center;color:#f0dced!important;font:11px/1.6 Arial,sans-serif!important}
+@media(max-width:620px){.voice-player{margin:16px auto 24px;padding:16px;border-radius:24px}.player-stage{min-height:clamp(190px,62vw,260px);margin-bottom:15px}.player-art{width:min(66vw,230px);transform:translateX(-14px);border-radius:19px}.player-art:after{inset:6px;border-radius:13px}.player-vinyl{width:min(61vw,215px);left:calc(50% + 12px)}.player-visualizer{height:43px;gap:3px}.player-visualizer i{width:3px}.player-play{width:60px;height:60px}.player-controls{gap:25px}.player-volume{margin-top:12px}}
+
+.music{text-align:center}.music input{display:none}.footer{text-align:center;padding:55px 15px 70px;color:#d9c7e0;font-size:14px}.footer b{display:block;color:#f6cce3;font-size:30px;font-weight:400;margin:12px}canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:8}
+#envelope{position:fixed;inset:0;z-index:7;display:none;place-items:center;background:radial-gradient(ellipse at center,#59405fef,#1c172bf7);opacity:0;transition:opacity .5s;cursor:pointer;padding:18px}#envelope.show{display:grid;opacity:1}.env-wrap{width:min(78vw,330px);height:220px;position:relative;perspective:900px;filter:drop-shadow(0 22px 35px #08041188);transition:opacity .45s,transform .45s}.env-wrap.vanish{opacity:0;transform:translateY(35px) scale(.82);pointer-events:none}.env-back{position:absolute;inset:0;background:linear-gradient(145deg,#d9b7e8,#f3c6dc);border-radius:12px}.env-letter{position:absolute;left:9%;right:9%;bottom:10px;height:82%;background:#fff5fb;border-radius:8px;display:grid;place-items:center;text-align:center;color:#684b70;padding:18px;font-size:22px;transform:translateY(0);transition:transform .9s .45s}.env-flap{position:absolute;inset:0;background:linear-gradient(145deg,#f8d5e9,#c5a9df);clip-path:polygon(0 0,100% 0,50% 63%);transform-origin:top;transition:transform .75s;z-index:2}.env-wrap.open .env-flap{transform:rotateX(180deg)}.env-wrap.open .env-letter{transform:translateY(-95px)}.env-front{position:absolute;inset:0;background:linear-gradient(35deg,#d4b0e5,#f4c9df);clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);z-index:3;border-radius:12px}.env-caption{position:absolute;top:calc(100% + 28px);width:100%;text-align:center;color:#f4dff2;font:11px Arial;letter-spacing:.2em;text-transform:uppercase}.loose-letter{display:none;width:min(100%,510px);max-height:82svh;overflow-y:auto;padding:27px 25px 22px;border-radius:12px;background:linear-gradient(145deg,#fffafc,#f7e8f3);color:#674b70;box-shadow:0 24px 70px #08041188;border:1px solid #fff;line-height:1.65;text-align:center;animation:paperRise .65s cubic-bezier(.2,.8,.2,1) both}.loose-letter.show{display:block}.loose-letter .paper-heart{font-size:28px}.loose-letter h2{font-size:clamp(23px,6vw,32px);font-weight:400;line-height:1.2;margin:8px 0 18px;color:#9a648c}.loose-letter p{margin:12px 0;font-size:clamp(13px,3.6vw,15px)}.loose-letter strong{display:block;color:#a65f91;font-size:16px;margin-top:17px}.paper-hint{margin-top:18px;font:10px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#a987a6}@keyframes paperRise{from{opacity:0;transform:translateY(35px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+#ending .last-message{display:none;margin:24px auto 0;max-width:620px;text-align:center;font-size:clamp(20px,4vw,27px);line-height:1.8;color:#f8d8ed;animation:fadeUp .8s both}#ending.revealed .last-message{display:block}@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}.tap-heart{position:fixed;pointer-events:none;z-index:9;color:#f7c8e5;font-size:18px;animation:heartRise .85s ease-out forwards}@keyframes heartRise{to{opacity:0;transform:translateY(-55px) scale(1.7)}}.letter .typing-caret:after{content:'|';color:var(--pink);animation:blink .8s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+@media(max-width:620px){.surprises{grid-template-columns:1fr}.surprise,.surprise-inner{min-height:170px;height:170px}.panel{padding:22px 17px}.letter{font-size:17px}}
+</style>
+</head>
+<body>
+<div id="starfield" aria-hidden="true"></div><div id="envelope" aria-label="Tap to open your New Year letter"><div class="env-wrap" id="envWrap"><div class="env-back"></div><div class="env-letter">A little world,<br>just for you ♡</div><div class="env-flap"></div><div class="env-front"></div><div class="env-caption" id="envCaption">tap to open ♡</div></div><article class="loose-letter" id="looseLetter" aria-label="New Year letter"><div class="paper-heart">💌</div><h2>HAPPY NEW YEAR,<br>MY KEENO! 🎀❤️</h2><p>A new year, a new chapter, and another year of beautiful memories! 🥹💗</p><p>Keeno, I hope 2027 brings you endless happiness, countless reasons to smile, success in everything you do, and all the love your heart deserves. 🫶🏻</p><p>Thank you for being such a special part of my life. I hope we make even more unforgettable memories, share endless laughs, and create moments we'll cherish forever. 🌷</p><p>If I could make one wish for this year, it would be to see you happy every single day. ❤️</p><p>Cheers to 2027, my favourite human! 🥂✨</p><p>New year, same special person, and a million new memories to make. ♡</p><strong>LOVE YOU, KEENO! 🧿💋</strong><div class="paper-hint">tap to continue ✧</div></article></div><canvas id="fx"></canvas>
+<div id="finale" aria-hidden="true">
+<div class="finale-stars" id="finaleStars"></div>
+<div class="finale-copy">
+<div class="finale-moon">☾ ✧</div>
+<h2>Thank you for making this year the best.</h2>
+<p>I'm so grateful for you, Keeno. Thank you for being part of my year and making it so special. Here's to more beautiful memories in 2027. ♡</p>
+<button class="finale-close" id="finaleClose" type="button">Back to our little universe</button>
+</div>
+</div>
+<div id="newYearLock" class="new-year-lock">
+  <div class="new-year-lock-card">
+    <div class="moon">☾ ✧</div>
+    <div class="eyebrow">a little patience, a little magic</div>
+    <h1>Until 2027…</h1>
+    <p>Our little universe opens when the New Year begins. ♡</p>
+    <div id="newYearTimer" class="new-year-timer" aria-live="off">Loading countdown…</div>
+    <div class="new-year-lock-note">HAPPY NEW YEAR, KEENO 🎀</div>
+  </div>
+</div>
+<div class="gate" id="gate"><div class="gate-card"><div class="moon">☾</div><div class="eyebrow">a little words for my januuu💓</div><h1>For my favourite person</h1><p>Some surprises are meant to be opened slowly.<br>Whenever you're ready, come on in.</p><input id="pass" type="password" placeholder="the nickname you gave me" autocomplete="off"><button class="btn" id="enter" type="button">Open your surprise ♡</button><p id="gateStatus" class="hint" role="status" aria-live="polite">PRIVATE GIFT · SECURE PASSCODE CHECK</p></div></div>
+<main id="site">
+<header class="hero wrap"><div><div class="moon">☾ ✧</div><div class="eyebrow">a new year · a thousand reasons</div><h1>For <em>Keeno</em>,<br>with all my heart.</h1><p>One more year, and still my favourite chapter.<br>A little universe made just for you.</p><div class="scroll">↓ take your time ↓</div></div></header>
+<section class="wrap" id="letter"><div class="section-kicker">words from the heart</div><h2 class="section-title">A little letter for you</h2><div class="panel letter" id="mainLetter"><p>💌✨ HAPPY NEW YEAR, MY KEENO! 🎀❤️</p>
+<p>And just like that, another year begins, but one thing I never want to change is having you as a part of my life. 🥹💗</p>
+<p>Keeno, I genuinely hope 2027 becomes one of the most beautiful chapters of your life. May this year bring you endless happiness, success, peace, good health, and countless reasons to smile. I hope every little dream you've kept in your heart finds its way to becoming reality. 🫶🏻</p>
+<p>I don't know what this new year has planned for us, but I know one thing: I want to make more memories with you, laugh over the most random things, have endless conversations, celebrate your little achievements, and be there for you through every chapter. 🌷</p>
+<p>Thank you for coming into my life and making it a little more special. You might not even realise how much happiness your presence brings, but trust me, you mean more than words could ever explain. ❤️</p>
+<p>If I could make one wish for 2027, it would be that you never lose that beautiful smile of yours. May life be extra kind to you, and may you always find a reason to be happy.</p>
+<p>Here's to another year of us, more memories, more laughter, more silly moments, and countless beautiful beginnings. 🥂✨</p>
+<p>2027: A new year, a new chapter, but still my favourite person. ♡</p>
+<p>HAPPY NEW YEAR ONCE AGAIN, KEENO! 🎀</p>
+<p class="sign">LOVE YOU SO MUCH! 🧿💋</p></div></section>
+<section class="wrap" id="surprises"><div class="section-kicker">open when you like</div><h2 class="section-title">Tiny surprises</h2><p class="sub">Tap a card. Each one has a small reminder waiting inside.</p><div class="surprises">
+<button class="surprise" type="button" aria-label="Flip to reveal a little reminder"><span class="surprise-inner"><span class="surprise-face"><span class="symbol">✧ 01</span>A little reminder<small>tap to flip</small></span><span class="surprise-face surprise-back">You make ordinary days feel a little more special. ♡</span></span></button>
+<button class="surprise" type="button" aria-label="Flip to reveal a wish"><span class="surprise-inner"><span class="surprise-face"><span class="symbol">♡ 02</span>A wish for you<small>tap to flip</small></span><span class="surprise-face surprise-back">I hope you always make room for the things that make you happy. ✨</span></span></button>
+<button class="surprise" type="button" aria-label="Flip to reveal a New Year note"><span class="surprise-inner"><span class="surprise-face"><span class="symbol">☾ 03</span>A note for the new year<small>tap to flip</small></span><span class="surprise-face surprise-back">The best chapters are still ahead. Here's to more memories. ♡</span></span></button>
+</div><div class="subscription-box">
+<span class="sub-icon">♡ ✧ ♡</span>
+<h3>2027 Relationship Subscription</h3>
+<p>For subscription send one cute voice message</p>
+<label class="voice-consent"><input id="voiceConsent" type="checkbox"> I agree to record and send this voice message. It will be stored securely and visible to the site admin.</label>
+<div class="voice-controls">
+<button class="btn" id="recordStart" type="button" disabled>Record voice message</button>
+<button class="btn" id="recordStop" type="button" hidden>Stop recording</button>
+
+<button class="btn" id="sendVoice" type="button" hidden disabled>Send this cute message to bhondu🥰</button>
+</div>
+<p class="voice-status" id="voiceStatus" role="status" aria-live="polite">Recording is optional. Please don't include private information.</p>
+<button class="btn subscribe-btn" id="subscribeBtn" type="button" disabled>Subscribe</button>
+</div>
+
+<div class="voice-player panel" id="voicePlayer" aria-label="Personal voice player">
+  <div class="player-stage">
+    <div class="player-art"><img src="https://cobra546.github.io/A-new-year-a-new-chapter/voice-player-cover.svg" alt="Dreamy pink moonlit voice message album artwork"></div>
+    <div class="player-vinyl" id="playerVinyl" aria-hidden="true"></div>
+  </div>
+  <div class="player-main">
+    <div class="player-eyebrow">A LITTLE VOICE NOTE</div>
+    <h3>Our Little Soundtrack</h3>
+    <p class="player-subtitle">A voice note, kept just for this visit.</p>
+    <div class="player-visualizer" id="playerVisualizer" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="player-timeline">
+      <input id="playerSeek" type="range" min="0" max="100" value="0" disabled aria-label="Seek voice recording">
+      <span id="playerTime">0:00 / 0:00</span>
+    </div>
+    <div class="player-controls">
+      <button class="player-side-control" id="playerReplay" type="button" disabled aria-label="Replay recording">↺</button>
+      <button class="player-play" id="playerToggle" type="button" disabled aria-label="Play recording">▶</button>
+      <button class="player-side-control" id="playerMute" type="button" disabled aria-label="Mute recording">♫</button>
+    </div>
+    <label class="player-volume">♪ <input id="playerVolume" type="range" min="0" max="1" step="0.05" value="1" disabled aria-label="Volume"></label>
+    <p class="player-status" id="playerStatus" role="status" aria-live="polite">Your voice note will appear here after you record it.</p>
+  </div>
+  <audio id="voicePreview" preload="metadata" hidden></audio>
+</div>
+<div class="reflection-box" aria-label="Two questions for the new year">
+<div class="reflection-grid">
+<div class="reflection-part">
+<h3>What is one thing you want to have with you or keep by your side next year as well (except me 😝)?</h3>
+<textarea id="keepNextYear" placeholder="Write your answer here…"></textarea>
+</div>
+<div class="reflection-part">
+<h3>What is one thing you want to remove from next year that bothers or annoys you (except me 😝)?</h3>
+<textarea id="leaveNextYear" placeholder="Write your answer here…"></textarea>
+</div>
+<p class="voice-status" style="text-align:center;margin:14px 0 8px">When you send, your answers are saved privately and visible only on the admin page.</p>
+<div class="reflection-submit" style="text-align:center;margin-top:18px">
+<button class="btn" id="sendReflections" type="button">Send my answers ♡</button>
+<p id="reflectionStatus" class="voice-status" role="status" aria-live="polite"></p>
+</div>
+</div>
+</section>
+<section class="wrap" id="ending"><div class="section-kicker">before you go</div><h2 class="section-title">One last thing…</h2><p class="sub">There is one more little message waiting for you.</p>
+<div id="finalCountdown" class="final-countdown" aria-live="polite"></div>
+<figure id="finalGreetingCard" class="greeting-card-frame final-greeting-card">
+  <img src="https://raw.githubusercontent.com/Cobra546/A-new-year-a-new-chapter/main/InShot_20261213_234110140.jpg" alt="Dreamy Happy New Year 2027 greeting card for Keeno" loading="lazy">
+  <figcaption>A little surprise, made with love. ♡</figcaption>
+</figure><div style="text-align:center"><button class="btn" id="lastBtn" type="button">Open the last surprise ♡</button></div><div class="last-message">Thank you for making this year the best. I'm so grateful for you, for every little moment, and for all the memories we've made. ♡</div></section>
+<footer class="footer">✦ made of memories, wishes & a little stardust <b>Happy New Year, Keeno ♡</b>May the year ahead be kind to you.</footer>
+</main>
+<script>
+const gate=document.getElementById('gate'),site=document.getElementById('site');
+const newYearLock=document.getElementById('newYearLock');
+const newYearTimer=document.getElementById('newYearTimer');
+const NEW_YEAR_UNLOCK_AT=0; // Preview page: skip the New Year countdown only.
+gate.style.display='none';site.style.display='none';
+function updateNewYearGate(){
+  const remaining=NEW_YEAR_UNLOCK_AT-Date.now();
+  if(remaining>0){
+    newYearLock.style.display='grid';gate.style.display='none';site.style.display='none';
+    const days=Math.floor(remaining/86400000);
+    const hours=Math.floor((remaining%86400000)/3600000);
+    const minutes=Math.floor((remaining%3600000)/60000);
+    const seconds=Math.floor((remaining%60000)/1000);
+    newYearTimer.innerHTML=
+      '<div class="time-unit"><strong>'+String(days).padStart(2,'0')+'</strong><span>Days</span></div>'+
+      '<div class="time-unit"><strong>'+String(hours).padStart(2,'0')+'</strong><span>Hours</span></div>'+
+      '<div class="time-unit"><strong>'+String(minutes).padStart(2,'0')+'</strong><span>Minutes</span></div>'+
+      '<div class="time-unit"><strong>'+String(seconds).padStart(2,'0')+'</strong><span>Seconds</span></div>';
+    return;
+  }
+  newYearLock.style.display='none';
+  if(sessionStorage.getItem('keenoGiftUnlocked')==='yes'){gate.style.display='none';site.style.display='block';}
+  else{gate.style.display='grid';site.style.display='none';}
+}
+updateNewYearGate();
+setInterval(updateNewYearGate,1000);
+const GATE_URL='https://bhtyestavehwaymfozxw.supabase.co/functions/v1/keeno-site-gate';
+const GATE_PUBLIC_KEY='sb_publishable_VpUhQZY8bczeIYv-oo8mLQ_YHPTjm7r';
+async function tryEnter(){
+  if(Date.now()<NEW_YEAR_UNLOCK_AT){updateNewYearGate();return;}
+  const input=document.getElementById('pass'),button=document.getElementById('enter'),status=document.getElementById('gateStatus');
+  const entered=input.value.trim();
+  if(!entered){status.textContent='Please enter the passphrase first.';input.focus();return}
+  button.disabled=true;button.textContent='Checking…';status.textContent='Checking your passphrase securely…';
+  try{
+    const response=await fetch(GATE_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':GATE_PUBLIC_KEY,'Authorization':'Bearer '+GATE_PUBLIC_KEY},body:JSON.stringify({code:entered})});
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok){status.textContent='Server error ('+response.status+'). Please try again in a moment.';return}
+    if(result.valid!==true){status.textContent='That passphrase is incorrect or has already been used.';return}
+    status.textContent='Opening your surprise…';
+    sessionStorage.setItem('keenoGiftUnlocked','yes');
+    gate.style.display='none';document.getElementById('envelope').classList.add('show');window.scrollTo(0,0);
+  }catch(error){status.textContent='Could not connect. Check your internet and try again.'}
+  finally{button.disabled=false;button.textContent='Open your surprise ♡'}
+}
+let envelopeStep=0;const envelopeScreen=document.getElementById('envelope');envelopeScreen.addEventListener('click',()=>{const envWrap=document.getElementById('envWrap'),loose=document.getElementById('looseLetter'),caption=document.getElementById('envCaption');if(envelopeStep===0){envWrap.classList.add('open');caption.textContent='your letter is waiting ♡';envelopeStep=1}else if(envelopeStep===1){envWrap.classList.add('vanish');loose.classList.add('show');envelopeStep=2}else{envelopeScreen.style.opacity='0';site.style.display='block';window.scrollTo(0,0);burst();setTimeout(()=>{envelopeScreen.remove();startLetterTyping()},500);envelopeStep=3}});
+document.getElementById('enter').addEventListener('click',tryEnter);
+document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tryEnter()}});document.querySelectorAll('.surprise').forEach(card=>card.addEventListener('click',()=>{card.classList.toggle('flipped');card.setAttribute('aria-pressed',card.classList.contains('flipped')?'true':'false')}));
+const c=document.getElementById('fx'),ctx=c.getContext('2d');let particles=[];function resize(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}resize();addEventListener('resize',resize);function burst(){for(let n=0;n<90;n++){let a=Math.random()*Math.PI*2,s=1+Math.random()*4;particles.push({x:innerWidth*(.2+Math.random()*.6),y:innerHeight*.3,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:70+Math.random()*35,r:1+Math.random()*2})}}function frame(){ctx.clearRect(0,0,innerWidth,innerHeight);particles=particles.filter(p=>p.life-->0);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.025;ctx.globalAlpha=Math.max(0,p.life/90);ctx.fillStyle='#f8cce9';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;requestAnimationFrame(frame)}frame();setTimeout(burst,1800);
+// Secret entrance: tap the little moon five times to discover Keeno's hidden corner.
+let moonTaps=0,moonTapTimer=null;
+const secretMoon=document.querySelector('.hero .moon');
+if(secretMoon){
+  secretMoon.style.cursor='pointer';
+  secretMoon.title='A tiny secret';
+  secretMoon.addEventListener('click',()=>{
+    moonTaps++;
+    clearTimeout(moonTapTimer);
+    if(moonTaps>=5){window.location.href='little-corner.html';return}
+    moonTapTimer=setTimeout(()=>{moonTaps=0},2200);
+  });
+}
+// Ambient stars, gentle tap interactions and the letter's typewriter reveal.
+const starfield=document.getElementById('starfield');for(let i=0;i<72;i++){const s=document.createElement('i');s.className='star';s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';s.style.setProperty('--dur',(2+Math.random()*4)+'s');s.style.animationDelay=(-Math.random()*5)+'s';s.style.transform='scale('+(0.5+Math.random()*1.4)+')';starfield.appendChild(s)}
+function startLetterTyping(){const box=document.querySelector('.letter');if(!box||box.dataset.typed)return;box.dataset.typed='1';const walker=document.createTreeWalker(box,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())if(walker.currentNode.nodeValue.trim())nodes.push(walker.currentNode);nodes.forEach(n=>{const full=n.nodeValue;n.nodeValue='';let i=0;const tick=()=>{if(i<full.length){n.nodeValue+=full.charAt(i++);setTimeout(tick,17)} };tick()})}
+document.addEventListener('click',e=>{if(e.target.closest('button')){const heart=document.createElement('span');heart.className='tap-heart';heart.textContent='♡';heart.style.left=(e.clientX-8)+'px';heart.style.top=(e.clientY-8)+'px';document.body.appendChild(heart);setTimeout(()=>heart.remove(),900)}});
+function revealFinale(){
+  const finale=document.getElementById('finale'),stars=document.getElementById('finaleStars');
+  stars.innerHTML='';
+  const count=64;
+  for(let i=0;i<count;i++){
+    const t=(Math.PI*2*i)/count;
+    const hx=16*Math.pow(Math.sin(t),3);
+    const hy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+    const el=document.createElement('i');el.className='finale-star';
+    el.style.setProperty('--sx',(Math.random()*100)+'%');
+    el.style.setProperty('--sy',(Math.random()*100)+'%');
+    el.style.setProperty('--dx',(hx*8)+'px');
+    el.style.setProperty('--dy',(hy*8)+'px');
+    el.style.setProperty('--delay',(Math.random()*.45)+'s');
+    stars.appendChild(el);
+  }
+  finale.style.display='grid';requestAnimationFrame(()=>finale.classList.add('show'));
+  finale.setAttribute('aria-hidden','false');burst();setTimeout(burst,500);
+}
+document.getElementById('lastBtn').addEventListener('click',()=>{
+  const end=document.getElementById('ending');end.classList.add('revealed');
+  document.getElementById('lastBtn').textContent='One last little surprise ✧';
+  revealFinale();
+});
+let greetingCountdownStarted=false;
+function startGreetingCountdown(){
+  if(greetingCountdownStarted)return;
+  greetingCountdownStarted=true;
+  const counter=document.getElementById('finalCountdown');
+  const card=document.getElementById('finalGreetingCard');
+  let remaining=5;
+  counter.textContent='A little surprise in… '+remaining;
+  const timer=setInterval(()=>{
+    remaining--;
+    if(remaining>0){counter.textContent='A little surprise in… '+remaining;return;}
+    clearInterval(timer);
+    counter.textContent='Just for you, Keeno ♡';
+    card.classList.add('show');
+  },1000);
+}
+document.getElementById('finaleClose').addEventListener('click',()=>{
+  const finale=document.getElementById('finale');finale.classList.remove('show');
+  finale.setAttribute('aria-hidden','true');setTimeout(()=>{finale.style.display='none'},850);
+  startGreetingCountdown();
+});
+const VOICE_URL='https://bhtyestavehwaymfozxw.supabase.co/functions/v1/keeno-voice-admin';
+const GROUP_STORAGE_KEY='keenoSubmissionGroupId';
+let submissionGroupId=sessionStorage.getItem(GROUP_STORAGE_KEY);
+if(!submissionGroupId){submissionGroupId=crypto.randomUUID();sessionStorage.setItem(GROUP_STORAGE_KEY,submissionGroupId);}
+
+const voiceConsent=document.getElementById('voiceConsent');
+const recordStart=document.getElementById('recordStart');
+const recordStop=document.getElementById('recordStop');
+const sendVoice=document.getElementById('sendVoice');
+const voicePreview=document.getElementById('voicePreview');
+const voiceStatus=document.getElementById('voiceStatus');
+const subscribeBtn=document.getElementById('subscribeBtn');
+let voiceRecorder=null,voiceStream=null,voiceChunks=[],voiceBlob=null,voiceDuration=0,voiceStartedAt=0,voiceStopTimer=null,voiceUploaded=false;
+const playerToggle=document.getElementById('playerToggle');
+const playerSeek=document.getElementById('playerSeek');
+const playerTime=document.getElementById('playerTime');
+const playerStatus=document.getElementById('playerStatus');
+const playerVisualizer=document.getElementById('playerVisualizer');
+const playerVinyl=document.getElementById('playerVinyl');
+const playerReplay=document.getElementById('playerReplay');
+const playerMute=document.getElementById('playerMute');
+const playerVolume=document.getElementById('playerVolume');
+let voiceObjectUrl='';
+function timeLabel(value){if(!Number.isFinite(value)||value<0)value=0;const m=Math.floor(value/60),s=Math.floor(value%60);return m+':'+String(s).padStart(2,'0')}
+function refreshVoicePlayer(){
+  const duration=Number.isFinite(voicePreview.duration)?voicePreview.duration:voiceDuration;
+  playerTime.textContent=timeLabel(voicePreview.currentTime)+' / '+timeLabel(duration);
+  playerSeek.value=duration>0?String((voicePreview.currentTime/duration)*100):'0';
+}
+playerToggle.addEventListener('click',async()=>{
+  if(!voicePreview.src)return;
+  if(voicePreview.paused){try{await voicePreview.play()}catch(err){playerStatus.textContent='Could not play this recording. Please try again.'}}
+  else voicePreview.pause();
+});
+playerSeek.addEventListener('input',()=>{
+  if(Number.isFinite(voicePreview.duration)&&voicePreview.duration>0)voicePreview.currentTime=(Number(playerSeek.value)/100)*voicePreview.duration;
+});
+voicePreview.addEventListener('play',()=>{playerToggle.textContent='Ⅱ';playerToggle.setAttribute('aria-label','Pause recording');playerVisualizer.classList.add('playing');playerVinyl.classList.add('playing')});
+voicePreview.addEventListener('pause',()=>{playerToggle.textContent='▶';playerToggle.setAttribute('aria-label','Play recording');playerVisualizer.classList.remove('playing');playerVinyl.classList.remove('playing')});
+playerReplay.addEventListener('click',()=>{if(!voicePreview.src)return;voicePreview.currentTime=0;voicePreview.play().catch(()=>{});});
+playerMute.addEventListener('click',()=>{voicePreview.muted=!voicePreview.muted;playerMute.textContent=voicePreview.muted?'×':'♫';playerMute.setAttribute('aria-label',voicePreview.muted?'Unmute recording':'Mute recording');});
+playerVolume.addEventListener('input',()=>{voicePreview.volume=Number(playerVolume.value);voicePreview.muted=voicePreview.volume===0;playerMute.textContent=voicePreview.muted?'×':'♫';});
+voicePreview.addEventListener('timeupdate',refreshVoicePlayer);
+voicePreview.addEventListener('loadedmetadata',refreshVoicePlayer);
+voicePreview.addEventListener('ended',()=>{playerVisualizer.classList.remove('playing');playerToggle.textContent='▶';playerToggle.setAttribute('aria-label','Play recording');voicePreview.currentTime=0;refreshVoicePlayer()});
+
+voiceConsent.addEventListener('change',()=>{recordStart.disabled=!voiceConsent.checked;});
+function stopVoiceRecording(){
+  if(voiceRecorder && voiceRecorder.state==='recording') voiceRecorder.stop();
+}
+recordStart.addEventListener('click',async()=>{
+  if(!voiceConsent.checked)return;
+  if(!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder){voiceStatus.textContent='Voice recording is not supported in this browser.';return}
+  try{
+    voiceStream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const preferred=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(t=>MediaRecorder.isTypeSupported(t));
+    voiceRecorder=preferred?new MediaRecorder(voiceStream,{mimeType:preferred}):new MediaRecorder(voiceStream);
+    voiceChunks=[];voiceBlob=null;voiceDuration=0;voiceUploaded=false;subscribeBtn.disabled=true;subscribeBtn.textContent='Subscribe';
+    voicePreview.pause();if(voiceObjectUrl)URL.revokeObjectURL(voiceObjectUrl);voiceObjectUrl='';voicePreview.removeAttribute('src');voicePreview.load();playerToggle.disabled=true;playerSeek.disabled=true;playerReplay.disabled=true;playerMute.disabled=true;playerVolume.disabled=true;playerSeek.value='0';playerTime.textContent='0:00 / 0:00';playerStatus.textContent='Recording in progress…';playerVisualizer.classList.remove('playing');sendVoice.hidden=true;sendVoice.disabled=true;
+    voiceRecorder.ondataavailable=e=>{if(e.data&&e.data.size)voiceChunks.push(e.data)};
+    voiceRecorder.onstop=()=>{
+      clearTimeout(voiceStopTimer);
+      voiceStream?.getTracks().forEach(track=>track.stop());voiceStream=null;
+      voiceDuration=Math.max(1,Math.min(60,Math.ceil((Date.now()-voiceStartedAt)/1000)));
+      const mime=(voiceRecorder.mimeType||'audio/webm').split(';')[0];
+      voiceBlob=new Blob(voiceChunks,{type:mime});
+      if(voiceBlob.size>3*1024*1024){voiceStatus.textContent='Recording is too large. Please make a shorter one.';return}
+      voiceObjectUrl=URL.createObjectURL(voiceBlob);voicePreview.src=voiceObjectUrl;voicePreview.load();playerToggle.disabled=false;playerSeek.disabled=false;playerReplay.disabled=false;playerMute.disabled=false;playerVolume.disabled=false;playerStatus.textContent='Your recording is ready. Tap play to listen.';refreshVoicePlayer();sendVoice.hidden=false;sendVoice.disabled=false;
+      recordStart.disabled=!voiceConsent.checked;recordStop.hidden=true;
+      voiceStatus.textContent='Recording ready — play it in the player below, then send it.';
+    };
+    voiceRecorder.start();voiceStartedAt=Date.now();recordStart.disabled=true;recordStop.hidden=false;
+    voiceStatus.textContent='Recording… up to 60 seconds. Tap Stop when finished.';
+    voiceStopTimer=setTimeout(stopVoiceRecording,60000);
+  }catch(err){voiceStatus.textContent='Microphone permission was not granted. You can try again whenever you like.';recordStart.disabled=!voiceConsent.checked}
+});
+recordStop.addEventListener('click',stopVoiceRecording);
+sendVoice.addEventListener('click',async()=>{
+  if(!voiceBlob||!voiceConsent.checked)return;
+  sendVoice.disabled=true;recordStart.disabled=true;voiceStatus.textContent='Sending your voice message securely…';
+  try{
+    const mime=voiceBlob.type||'audio/webm';
+    const response=await fetch(VOICE_URL+'?action=submit_voice',{method:'POST',headers:{'apikey':GATE_PUBLIC_KEY,'Content-Type':mime,'x-voice-duration':String(voiceDuration),'x-submission-group':submissionGroupId},body:voiceBlob});
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok||result.uploaded!==true)throw new Error(result.error||'Upload failed');
+    voiceUploaded=true;subscribeBtn.disabled=false;sendVoice.textContent='Voice message sent ✓';
+    voiceStatus.textContent='Your voice message has been sent and stored privately. You can now subscribe.';
+  }catch(err){voiceStatus.textContent='Could not send the recording. Please try again.';sendVoice.disabled=false;recordStart.disabled=!voiceConsent.checked}
+});
+subscribeBtn.addEventListener('click',()=>{
+  if(!voiceUploaded)return;
+  subscribeBtn.textContent='Subscribed ✓';subscribeBtn.disabled=true;
+  voiceStatus.textContent='Subscription confirmed. Thank you!';
+});
+
+const sendReflections=document.getElementById('sendReflections');
+const reflectionStatus=document.getElementById('reflectionStatus');
+sendReflections.addEventListener('click',async()=>{
+  const keepAnswer=document.getElementById('keepNextYear').value.trim();
+  const leaveAnswer=document.getElementById('leaveNextYear').value.trim();
+  if(!keepAnswer&&!leaveAnswer){reflectionStatus.textContent='Write at least one answer before sending.';return}
+  if(keepAnswer.length>2000||leaveAnswer.length>2000){reflectionStatus.textContent='Each answer can be up to 2,000 characters.';return}
+  sendReflections.disabled=true;reflectionStatus.textContent='Sending your answers privately…';
+  try{
+    const response=await fetch(VOICE_URL+'?action=submit_reflections',{method:'POST',headers:{'apikey':GATE_PUBLIC_KEY,'Content-Type':'application/json'},body:JSON.stringify({keepAnswer,leaveAnswer,groupId:submissionGroupId})});
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok||result.saved!==true)throw new Error(result.error||'Save failed');
+    reflectionStatus.textContent='Your answers have been sent successfully. Thank you ♡';
+    sendReflections.textContent='Answers sent ✓';
+    document.getElementById('keepNextYear').readOnly=true;
+    document.getElementById('leaveNextYear').readOnly=true;
+  }catch(err){reflectionStatus.textContent='Could not send your answers. Please try again.';sendReflections.disabled=false}
+});
+
+</script>
+
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "aada171cebc5417c8314ab7054a4a961"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body></html>

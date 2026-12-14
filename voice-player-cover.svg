@@ -1,26 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17142d"/><stop offset=".48" stop-color="#55366f"/><stop offset="1" stop-color="#b46caa"/></linearGradient>
- <radialGradient id="glow"><stop stop-color="#ffd5ef" stop-opacity=".95"/><stop offset="1" stop-color="#f7a8dc" stop-opacity="0"/></radialGradient>
- <linearGradient id="moon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4fa"/><stop offset=".55" stop-color="#f6bfe5"/><stop offset="1" stop-color="#c9a9ff"/></linearGradient>
- <linearGradient id="heart" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff9ff" stop-opacity=".95"/><stop offset=".4" stop-color="#f5b6e7" stop-opacity=".8"/><stop offset="1" stop-color="#b9a2ff" stop-opacity=".9"/></linearGradient>
- <filter id="blur"><feGaussianBlur stdDeviation="28"/></filter>
- <filter id="shine"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="night" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#100d28"/><stop offset=".48" stop-color="#49305f"/><stop offset="1" stop-color="#a85d91"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#ffc7e9" stop-opacity=".62"/><stop offset="1" stop-color="#dca8ff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#f4c9ed" stop-opacity=".09"/><stop offset="1" stop-color="#d7baff" stop-opacity=".2"/></linearGradient>
+ <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8ff"/><stop offset=".35" stop-color="#f7bde4"/><stop offset=".72" stop-color="#c4a5ee"/><stop offset="1" stop-color="#fff0fa"/></linearGradient>
+ <linearGradient id="vinyl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#21152f"/><stop offset=".5" stop-color="#68406f"/><stop offset="1" stop-color="#1b1733"/></linearGradient>
+ <linearGradient id="rose" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe1ef"/><stop offset=".55" stop-color="#e78ab8"/><stop offset="1" stop-color="#9b4e83"/></linearGradient>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="25"/></filter>
+ <pattern id="grain" width="90" height="90" patternUnits="userSpaceOnUse"><circle cx="9" cy="13" r="1" fill="#fff" opacity=".3"/><circle cx="52" cy="32" r=".8" fill="#fff" opacity=".25"/><circle cx="73" cy="76" r="1" fill="#fff" opacity=".22"/></pattern>
 </defs>
-<rect width="640" height="640" fill="url(#bg)"/>
-<circle cx="325" cy="310" r="245" fill="url(#glow)" opacity=".55"/>
-<g fill="#fff5ff">
- <circle cx="92" cy="112" r="2"/><circle cx="170" cy="72" r="3"/><circle cx="530" cy="110" r="2"/><circle cx="570" cy="230" r="3"/><circle cx="88" cy="300" r="2"/><circle cx="144" cy="475" r="2"/><circle cx="500" cy="500" r="3"/><circle cx="420" cy="75" r="2"/><circle cx="300" cy="150" r="2"/><circle cx="560" cy="390" r="2"/>
+<rect width="800" height="800" fill="url(#night)"/>
+<rect width="800" height="800" fill="url(#grain)"/>
+<circle cx="405" cy="365" r="340" fill="url(#halo)"/>
+<g fill="#fff1fc">
+ <circle cx="100" cy="112" r="2"/><circle cx="180" cy="205" r="1.8"/><circle cx="275" cy="92" r="2.4"/><circle cx="640" cy="116" r="2"/><circle cx="712" cy="240" r="2.2"/><circle cx="94" cy="440" r="2"/><circle cx="704" cy="520" r="1.8"/><circle cx="160" cy="670" r="2"/><circle cx="590" cy="700" r="2.2"/><circle cx="510" cy="78" r="1.5"/><circle cx="355" cy="175" r="1.5"/>
 </g>
-<g stroke="#fff0fb" stroke-width="2" opacity=".85" filter="url(#shine)">
- <path d="M170 185v24m-12-12h24"/><path d="M490 165v30m-15-15h30"/><path d="M105 405v20m-10-10h20"/><path d="M535 445v22m-11-11h22"/>
+<g stroke="#ffe8fb" stroke-width="2" opacity=".9" filter="url(#glow)">
+ <path d="M128 260v28m-14-14h28M658 350v34m-17-17h34M206 560v22m-11-11h22M590 590v24m-12-12h24"/>
 </g>
-<path d="M394 105a130 130 0 1 0 135 174A112 112 0 1 1 394 105Z" fill="url(#moon)" filter="url(#shine)"/>
-<ellipse cx="320" cy="420" rx="205" ry="42" fill="none" stroke="#f9c8ef" stroke-opacity=".55" stroke-width="2" transform="rotate(-10 320 420)"/>
-<ellipse cx="320" cy="420" rx="155" ry="25" fill="none" stroke="#e6c7ff" stroke-opacity=".5" stroke-width="1.5" transform="rotate(12 320 420)"/>
-<path d="M320 468c-28-27-105-75-105-132 0-48 60-68 105-17 45-51 105-31 105 17 0 57-77 105-105 132Z" fill="url(#heart)" stroke="#fff2ff" stroke-width="4" filter="url(#shine)"/>
-<path d="M250 337c7-22 31-29 50-18" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="7" stroke-linecap="round"/>
-<path d="M320 470v44" stroke="#ffe8f8" stroke-opacity=".7" stroke-width="2"/>
-<text x="320" y="565" fill="#fff1fb" text-anchor="middle" font-family="Georgia,serif" font-size="23" letter-spacing="6">CHAPTER 2</text>
-<text x="320" y="595" fill="#f4d6f1" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" letter-spacing="5">A LITTLE VOICE NOTE</text>
+<!-- crescent -->
+<path d="M500 112a132 132 0 1 0 130 184A114 114 0 1 1 500 112Z" fill="url(#silver)" filter="url(#glow)" opacity=".96"/>
+<!-- orbit -->
+<ellipse cx="400" cy="390" rx="300" ry="118" transform="rotate(-17 400 390)" fill="none" stroke="#ffd5f1" stroke-opacity=".5" stroke-width="2"/>
+<ellipse cx="400" cy="390" rx="322" ry="132" transform="rotate(19 400 390)" fill="none" stroke="#cbb5ff" stroke-opacity=".3" stroke-width="1.5"/>
+<!-- record -->
+<circle cx="552" cy="390" r="174" fill="url(#vinyl)" stroke="#f7c9ed" stroke-opacity=".75" stroke-width="3"/>
+<g fill="none" stroke="#d9b1df" stroke-opacity=".34">
+ <circle cx="552" cy="390" r="153" stroke-width="2"/><circle cx="552" cy="390" r="137"/><circle cx="552" cy="390" r="119"/><circle cx="552" cy="390" r="101"/><circle cx="552" cy="390" r="82"/>
+</g>
+<circle cx="552" cy="390" r="51" fill="url(#silver)" opacity=".9"/>
+<circle cx="552" cy="390" r="8" fill="#4a2b58"/>
+<!-- glass album -->
+<rect x="152" y="176" width="438" height="438" rx="34" fill="url(#glass)" stroke="#ffe6f8" stroke-opacity=".86" stroke-width="3"/>
+<rect x="164" y="188" width="414" height="414" rx="27" fill="none" stroke="#fff" stroke-opacity=".22"/>
+<!-- bow -->
+<path d="M210 197c-65-72-93-20-64 16 22 27 52 19 64-16Zm0 0c61-76 94-29 68 10-19 29-49 25-68-10Z" fill="url(#rose)" stroke="#ffe7f6" stroke-width="3"/>
+<circle cx="210" cy="197" r="13" fill="#fff0fa"/>
+<!-- cloud-like soft mist -->
+<g fill="#e9c4f3" opacity=".22" filter="url(#soft)"><ellipse cx="350" cy="500" rx="190" ry="60"/><ellipse cx="455" cy="530" rx="150" ry="48"/></g>
+<!-- title -->
+<text x="370" y="315" text-anchor="middle" fill="#fff2fb" font-family="Georgia,serif" font-size="28" letter-spacing="8">A LITTLE PIECE OF</text>
+<text x="370" y="382" text-anchor="middle" fill="#fff8ff" font-family="Georgia,serif" font-style="italic" font-size="62" filter="url(#glow)">your voice</text>
+<path d="M250 407 Q370 430 490 407" fill="none" stroke="#ffd7f1" stroke-width="2" stroke-opacity=".8"/>
+<text x="370" y="455" text-anchor="middle" fill="#f8d9f0" font-family="Arial,sans-serif" font-size="15" letter-spacing="7">CHAPTER 2 • 2027</text>
+<!-- crystal heart -->
+<path d="M370 548c-26-25-79-59-79-99 0-34 43-49 79-12 36-37 79-22 79 12 0 40-53 74-79 99Z" fill="url(#rose)" stroke="#fff0fa" stroke-width="3" filter="url(#glow)"/>
+<path d="M321 456c8-17 25-20 40-12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+<!-- roses at bottom -->
+<g transform="translate(160 630)">
+ <path d="M0 60q-10-70 26-105q-3 48 25 66q-31 4-51 39" fill="#587b69" stroke="#c6e0c7" stroke-opacity=".6"/>
+ <path d="M18 12q-38-34-5-56q-2 31 28 28q-24-38 10-48q-8 35 19 37q21 4 5 34q-20 34-57 5Z" fill="url(#rose)" stroke="#ffe4f3" stroke-width="2"/>
+ <path d="M8-5q28-38 50-2q-28-8-28 20q-24-5-22-18" fill="#f7c1df"/>
+</g>
+<g transform="translate(610 630) scale(.85)">
+ <path d="M0 60q-10-70 26-105q-3 48 25 66q-31 4-51 39" fill="#587b69" stroke="#c6e0c7" stroke-opacity=".6"/>
+ <path d="M18 12q-38-34-5-56q-2 31 28 28q-24-38 10-48q-8 35 19 37q21 4 5 34q-20 34-57 5Z" fill="url(#rose)" stroke="#ffe4f3" stroke-width="2"/>
+ <path d="M8-5q28-38 50-2q-28-8-28 20q-24-5-22-18" fill="#f7c1df"/>
+</g>
+<text x="400" y="746" text-anchor="middle" fill="#fff0fb" font-family="Georgia,serif" font-size="18" letter-spacing="8">PRESS PLAY, KEEP A MEMORY</text>
 </svg>
